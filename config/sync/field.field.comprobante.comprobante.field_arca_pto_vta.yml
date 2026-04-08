@@ -1,0 +1,23 @@
+uuid: bea8d2bf-eebe-4658-93c2-601d659a0288
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.comprobante.field_arca_pto_vta
+    - arca_ws_comprobante.type.comprobante
+id: comprobante.comprobante.field_arca_pto_vta
+field_name: field_arca_pto_vta
+entity_type: comprobante
+bundle: comprobante
+label: 'Punto de venta (PtoVta)'
+description: 'Número de punto de venta informado en FeCabReq / FECAEDetRequest.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

@@ -1,0 +1,10 @@
+uuid: 07e4e68c-8cfd-4520-88ef-382f658b3291
+langcode: es
+status: true
+dependencies: {  }
+id: constancia_de_incripcion
+label: 'Constancia de incripción'
+wsaa_service: ws_sr_constancia_inscripcion
+endpoint_homologacion: 'https://awshomo.arca.gob.ar/sr-padron/webservices/personaServiceA5'
+endpoint_production: 'https://aws.arca.gob.ar/sr-padron/webservices/personaServiceA5'
+enabled: true

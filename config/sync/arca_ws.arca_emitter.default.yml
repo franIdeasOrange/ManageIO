@@ -1,0 +1,16 @@
+uuid: f64d75a3-43e5-4f74-8102-1488781cd79b
+langcode: es
+status: true
+dependencies: {  }
+id: default
+label: Principal
+cuit_emisor: '20320964629'
+domicilio_fiscal: ''
+ingresos_brutos: ''
+condicion_iva: ''
+certificate_path_homologacion: arca_ws/certs/homologacion/certificate.pem
+private_key_path_homologacion: arca_ws/certs/homologacion/private.key
+certificate_path_production: arca_ws/certs/prod/certificate.pem
+private_key_path_production: arca_ws/certs/prod/private.key
+notes: ''
+enabled: true

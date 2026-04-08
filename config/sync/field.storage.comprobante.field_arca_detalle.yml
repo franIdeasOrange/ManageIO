@@ -1,0 +1,19 @@
+uuid: b7fd8868-60a9-4d57-af35-f7f2cce2d651
+langcode: es
+status: true
+dependencies:
+  module:
+    - arca_ws_comprobante
+id: comprobante.field_arca_detalle
+field_name: field_arca_detalle
+entity_type: comprobante
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

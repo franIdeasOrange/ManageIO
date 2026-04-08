@@ -1,0 +1,21 @@
+uuid: d3c9718d-ce0a-476e-8588-646b59ac0377
+langcode: en
+status: true
+dependencies:
+  config:
+    - arca_ws_comprobante.type.comprobante_no_fiscal
+    - field.storage.comprobante.field_arca_cbte_fch
+  module:
+    - datetime
+id: comprobante.comprobante_no_fiscal.field_arca_cbte_fch
+field_name: field_arca_cbte_fch
+entity_type: comprobante
+bundle: comprobante_no_fiscal
+label: 'Fecha del comprobante (CbteFch)'
+description: 'Fecha de emisión en calendario; en WSFE se envía como AAAAMMDD.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

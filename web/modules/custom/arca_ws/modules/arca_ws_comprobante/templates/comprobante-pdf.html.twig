@@ -1,0 +1,161 @@
+{#
+  Layout tipo comprobante electrónico AFIP (factura / ND / NC).
+  Dos columnas en bloques medios para ahorrar altura (1 página A4).
+#}
+<div class="afip-pdf">
+  <div class="afip-pdf__ribbon">{{ invoice.copy_label }}</div>
+
+  {# Tablas HTML: Dompdf rompe display:table anidado en celdas #}
+  <table class="afip-pdf__masthead" cellspacing="0" cellpadding="0" width="100%">
+    <tr>
+      <td class="afip-pdf__masthead-main">
+        <div class="afip-pdf__emitter-name">{{ invoice.emitter.razon }}</div>
+        <div class="afip-pdf__tipo-nombre">{{ invoice.tipo_nombre }}</div>
+      </td>
+      <td class="afip-pdf__letter-block">
+        <span class="afip-pdf__letter">{{ invoice.letter }}</span>
+      </td>
+      <td class="afip-pdf__masthead-meta">
+        <div class="afip-pdf__masthead-meta-date">
+          <span class="afip-pdf__k">Fecha de emisión:</span> {{ invoice.fecha_emision }}
+        </div>
+        <div class="afip-pdf__masthead-meta-rest">
+          <div class="afip-pdf__meta-row"><span class="afip-pdf__k">Punto de venta:</span> {{ invoice.pto_vta }}</div>
+          <div class="afip-pdf__meta-row"><span class="afip-pdf__k">Comp. Nro:</span> {{ invoice.nro_cmp }}</div>
+          <div class="afip-pdf__meta-row"><span class="afip-pdf__k">Vto. pago:</span> {{ invoice.fch_vto_pago }}</div>
+        </div>
+      </td>
+    </tr>
+  </table>
+
+  <table class="afip-pdf__layout afip-pdf__layout--main" cellspacing="0" cellpadding="0" width="100%">
+    <tr>
+      <td class="afip-pdf__layout-cell">
+      <section class="afip-pdf__block afip-pdf__emitter-data">
+        <div class="afip-pdf__subhead afip-pdf__subhead--inline">Emisor</div>
+        <div class="afip-pdf__row"><span class="afip-pdf__k">Razón Social:</span> {{ invoice.emitter.razon }}</div>
+        <div class="afip-pdf__row"><span class="afip-pdf__k">Domicilio:</span> {{ invoice.emitter.domicilio != '' ? invoice.emitter.domicilio : '—' }}</div>
+        <div class="afip-pdf__row afip-pdf__row--cuit"><span class="afip-pdf__k">CUIT:</span> <span class="afip-pdf__cuit-value">{{ invoice.emitter.cuit }}</span></div>
+        <div class="afip-pdf__row"><span class="afip-pdf__k">IVA emisor:</span> {{ invoice.emitter.cond_iva }}</div>
+        {% if invoice.show_servicio_period %}
+          <div class="afip-pdf__row afip-pdf__row--period">
+            <span class="afip-pdf__k">Período</span>
+            <span>{{ invoice.periodo_desde }} → {{ invoice.periodo_hasta }}</span>
+          </div>
+        {% endif %}
+        <div class="afip-pdf__row"><span class="afip-pdf__k">Concepto:</span> {{ invoice.concepto_leyenda }}</div>
+      </section>
+      </td>
+      <td class="afip-pdf__layout-cell afip-pdf__layout-gutter"></td>
+      <td class="afip-pdf__layout-cell">
+      <section class="afip-pdf__block afip-pdf__receptor">
+        <div class="afip-pdf__subhead afip-pdf__subhead--inline">Receptor</div>
+        <table class="afip-pdf__receptor-grid" cellspacing="0" cellpadding="0" width="100%">
+          <tr>
+            <td class="afip-pdf__receptor-grid-cell" valign="top" width="50%">
+              <div class="afip-pdf__row"><span class="afip-pdf__k">Nombre / Razón soc.:</span> {{ invoice.receptor.razon }}</div>
+              <div class="afip-pdf__row"><span class="afip-pdf__k">{{ invoice.receptor.doc_tipo }}:</span> {{ invoice.receptor.cuit }}</div>
+              <div class="afip-pdf__row"><span class="afip-pdf__k">IVA:</span> {{ invoice.receptor.cond_iva }}</div>
+            </td>
+            <td class="afip-pdf__receptor-grid-cell afip-pdf__receptor-grid-gap" valign="top" width="50%">
+              <div class="afip-pdf__row"><span class="afip-pdf__k">Domicilio:</span> {{ invoice.receptor.domicilio }}</div>
+              <div class="afip-pdf__row"><span class="afip-pdf__k">Cond. venta:</span> {{ invoice.receptor.cond_venta }}</div>
+            </td>
+          </tr>
+        </table>
+      </section>
+      </td>
+    </tr>
+  </table>
+
+  <table class="afip-pdf__lines" cellspacing="0" cellpadding="0">
+    <thead>
+      <tr>
+        <th class="col-desc">Producto / Servicio</th>
+        <th class="col-qty">Cant.</th>
+        <th class="col-um">U.M.</th>
+        <th class="col-pu">P. unit.</th>
+        <th class="col-bon">% Bon.</th>
+        <th class="col-impb">Imp. bon.</th>
+        <th class="col-sub">Subt.</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in invoice.line_items %}
+        <tr>
+          <td class="col-desc col-desc--wrap">{{ row.descripcion }}</td>
+          <td class="col-qty num">{{ row.cantidad }}</td>
+          <td class="col-um">{{ row.um }}</td>
+          <td class="col-pu num">{{ row.precio }}</td>
+          <td class="col-bon num">{{ row.bonif_pct }}</td>
+          <td class="col-impb num">{{ row.imp_bonif }}</td>
+          <td class="col-sub num">{{ row.subtotal }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <table class="afip-pdf__layout afip-pdf__layout--footer" cellspacing="0" cellpadding="0" width="100%">
+    <tr>
+      <td class="afip-pdf__layout-cell afip-pdf__layout-cell--iva" valign="top" width="50%">
+      {% if invoice.iva_sin_discriminacion_c %}
+        <div class="afip-pdf__iva-note">Régimen de factura clase C: el IVA no se discrimina en este comprobante.</div>
+      {% elseif invoice.iva_rows is not empty %}
+        <table class="afip-pdf__iva" cellspacing="0" width="100%">
+          <thead>
+            <tr>
+              <th>Alícuota</th>
+              <th class="num">Base imponible</th>
+              <th class="num">Importe IVA</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for iva in invoice.iva_rows %}
+              <tr>
+                <td>{{ iva.alicuota }}</td>
+                <td class="num">{{ iva.base }}</td>
+                <td class="num">{{ iva.importe }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="afip-pdf__iva-placeholder"></div>
+      {% endif %}
+      </td>
+      <td class="afip-pdf__layout-gutter"></td>
+      <td class="afip-pdf__layout-cell afip-pdf__layout-cell--totals" valign="top" width="50%">
+      <div class="afip-pdf__totals">
+        <table class="afip-pdf__totals-inner" cellspacing="0" cellpadding="0" width="100%">
+          <tr class="afip-pdf__total-line"><td>Subtotal:</td><td class="num">$ {{ invoice.totals.subtotal }}</td></tr>
+          <tr class="afip-pdf__total-line"><td>Otros trib.:</td><td class="num">$ {{ invoice.totals.tributos }}</td></tr>
+          <tr class="afip-pdf__total-line afip-pdf__total-line--grand"><td>Total:</td><td class="num">$ {{ invoice.totals.total }}</td></tr>
+        </table>
+      </div>
+      </td>
+    </tr>
+  </table>
+
+  <table class="afip-pdf__footer-grid" cellspacing="0" cellpadding="0" width="100%">
+    <tr>
+    <td class="afip-pdf__cae-block" valign="middle" width="72%">
+      <div><span class="afip-pdf__k">CAE N°:</span> {{ invoice.cae }}</div>
+      <div><span class="afip-pdf__k">Vto. CAE:</span> {{ invoice.cae_vto }}</div>
+      {% if invoice.resultado_ws != '' %}
+        <div><span class="afip-pdf__k">WS:</span> {{ invoice.resultado_ws }}</div>
+      {% endif %}
+      <div class="afip-pdf__mon"><span class="afip-pdf__k">Moneda:</span> {{ invoice.moneda }} · <span class="afip-pdf__k">Cotiz.:</span> {{ invoice.cotiz }}</div>
+    </td>
+      <td class="afip-pdf__qr" valign="middle" align="right" width="28%">
+        {% if invoice.qr_data_uri %}
+          <img src="{{ invoice.qr_data_uri }}" width="96" height="96" alt="QR"/>
+        {% endif %}
+      </td>
+    </tr>
+  </table>
+
+  <footer class="afip-pdf__legal">
+    <p>Comprobante Autorizado</p>
+    <p class="afip-pdf__legal-small">Esta Agencia no se responsabiliza por los datos ingresados en el detalle de la operación</p>
+  </footer>
+</div>

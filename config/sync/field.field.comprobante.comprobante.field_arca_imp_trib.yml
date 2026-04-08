@@ -1,0 +1,25 @@
+uuid: 653f7114-1293-4386-b166-29b8a290c3b5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.comprobante.field_arca_imp_trib
+    - arca_ws_comprobante.type.comprobante
+id: comprobante.comprobante.field_arca_imp_trib
+field_name: field_arca_imp_trib
+entity_type: comprobante
+bundle: comprobante
+label: 'Importe tributos (ImpTrib)'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0.0
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

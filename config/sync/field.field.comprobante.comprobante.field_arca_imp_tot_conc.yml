@@ -1,0 +1,25 @@
+uuid: 57b7f92b-dcf6-4387-982a-fe63328e6ffa
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.comprobante.field_arca_imp_tot_conc
+    - arca_ws_comprobante.type.comprobante
+id: comprobante.comprobante.field_arca_imp_tot_conc
+field_name: field_arca_imp_tot_conc
+entity_type: comprobante
+bundle: comprobante
+label: 'Importe no gravado por bonificaciones (ImpTotConc)'
+description: 'Normalmente 0 salvo casos COMPG.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 0.0
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

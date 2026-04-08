@@ -1,0 +1,23 @@
+uuid: 16754703-dc92-4b0d-b5b9-86ff4807b3de
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.comprobante.field_arca_imp_total
+    - arca_ws_comprobante.type.comprobante
+id: comprobante.comprobante.field_arca_imp_total
+field_name: field_arca_imp_total
+entity_type: comprobante
+bundle: comprobante
+label: 'Importe total (ImpTotal)'
+description: 'Importe total del comprobante.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

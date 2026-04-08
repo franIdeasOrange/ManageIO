@@ -1,0 +1,20 @@
+uuid: 6822f2e1-9de8-4a64-b619-8fa357cbb08d
+langcode: en
+status: true
+dependencies:
+  module:
+    - arca_ws_comprobante
+id: comprobante.field_arca_pto_vta
+field_name: field_arca_pto_vta
+entity_type: comprobante
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

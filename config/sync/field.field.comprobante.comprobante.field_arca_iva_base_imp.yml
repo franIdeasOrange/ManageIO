@@ -1,0 +1,23 @@
+uuid: 4b977e4c-ecc1-45d6-b375-980e9950052d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.comprobante.field_arca_iva_base_imp
+    - arca_ws_comprobante.type.comprobante
+id: comprobante.comprobante.field_arca_iva_base_imp
+field_name: field_arca_iva_base_imp
+entity_type: comprobante
+bundle: comprobante
+label: 'IVA — base imponible (BaseImp)'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

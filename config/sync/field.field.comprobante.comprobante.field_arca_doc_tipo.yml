@@ -1,0 +1,25 @@
+uuid: f3c17d74-7735-4cc7-944a-060d456104de
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.comprobante.field_arca_doc_tipo
+    - arca_ws_comprobante.type.comprobante
+id: comprobante.comprobante.field_arca_doc_tipo
+field_name: field_arca_doc_tipo
+entity_type: comprobante
+bundle: comprobante
+label: 'Tipo de documento receptor (DocTipo)'
+description: '80 = CUIT; otros códigos según tabla AFIP (consumidor final, etc.).'
+required: false
+translatable: false
+default_value:
+  -
+    value: 80
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

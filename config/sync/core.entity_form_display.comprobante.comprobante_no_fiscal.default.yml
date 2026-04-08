@@ -1,0 +1,172 @@
+uuid: 4d8d6cc8-9a7d-46e4-8b13-64d72b7cb2aa
+langcode: es
+status: true
+dependencies:
+  config:
+    - arca_ws_comprobante.type.comprobante_no_fiscal
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_cbte_fch
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_cbte_nro
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_concepto
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_concepto_ref
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_condicion_venta
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_doc_nro
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_doc_tipo
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_detalle
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_emitter
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_imp_neto
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_imp_total
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_mon_cotiz
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_mon_id
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_receptor_domicilio
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_receptor_razon
+  module:
+    - datetime
+    - text
+id: comprobante.comprobante_no_fiscal.default
+targetEntityType: comprobante
+bundle: comprobante_no_fiscal
+mode: default
+content:
+  created:
+    type: datetime_timestamp
+    weight: 12
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_arca_cbte_fch:
+    type: datetime_default
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_arca_concepto_ref:
+    type: entity_reference_autocomplete
+    weight: 2
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_arca_condicion_venta:
+    type: string_textfield
+    weight: 7
+    region: content
+    settings:
+      size: 40
+      placeholder: ''
+    third_party_settings: {  }
+  field_arca_detalle:
+    type: string_textarea
+    weight: 5
+    region: content
+    settings:
+      rows: 4
+      placeholder: ''
+    third_party_settings: {  }
+  field_arca_doc_nro:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_arca_doc_tipo:
+    type: number
+    weight: 3
+    region: content
+    settings:
+      placeholder: '80'
+    third_party_settings: {  }
+  field_arca_emitter:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_arca_imp_neto:
+    type: number
+    weight: 8
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_arca_imp_total:
+    type: number
+    weight: 9
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_arca_mon_cotiz:
+    type: number
+    weight: 11
+    region: content
+    settings:
+      placeholder: '1'
+    third_party_settings: {  }
+  field_arca_mon_id:
+    type: string_textfield
+    weight: 10
+    region: content
+    settings:
+      size: 10
+      placeholder: PES
+    third_party_settings: {  }
+  field_arca_receptor_domicilio:
+    type: text_textarea
+    weight: 6
+    region: content
+    settings:
+      rows: 2
+      placeholder: ''
+    third_party_settings: {  }
+  field_arca_receptor_razon:
+    type: string_textfield
+    weight: 5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  label:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 14
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 13
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  field_arca_cbte_nro: true
+  field_arca_concepto: true

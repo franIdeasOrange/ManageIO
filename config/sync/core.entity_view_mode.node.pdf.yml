@@ -1,0 +1,11 @@
+uuid: e12263d0-c856-4ac9-a57d-d8492dc80856
+langcode: es
+status: true
+dependencies:
+  module:
+    - node
+id: node.pdf
+label: PDF
+description: null
+targetEntityType: node
+cache: true

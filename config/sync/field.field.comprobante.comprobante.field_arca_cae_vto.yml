@@ -1,0 +1,19 @@
+uuid: bb1c50d0-8c3f-4052-bad6-d4055d486c54
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.comprobante.field_arca_cae_vto
+    - arca_ws_comprobante.type.comprobante
+id: comprobante.comprobante.field_arca_cae_vto
+field_name: field_arca_cae_vto
+entity_type: comprobante
+bundle: comprobante
+label: 'Vencimiento CAE (CAEFchVto)'
+description: 'Fecha de vencimiento del CAE tal como devuelve el WS (usualmente AAAAMMDD).'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,20 @@
+uuid: d466aed8-c455-432a-b42f-135622fefac6
+langcode: en
+status: true
+dependencies:
+  module:
+    - arca_ws_comprobante
+id: comprobante.field_arca_imp_iva
+field_name: field_arca_imp_iva
+entity_type: comprobante
+type: decimal
+settings:
+  precision: 20
+  scale: 4
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

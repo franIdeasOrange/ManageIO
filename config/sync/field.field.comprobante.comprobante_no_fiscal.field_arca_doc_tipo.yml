@@ -1,0 +1,25 @@
+uuid: 815337c6-c84a-4d0a-8c0a-4a52bae5df65
+langcode: en
+status: true
+dependencies:
+  config:
+    - arca_ws_comprobante.type.comprobante_no_fiscal
+    - field.storage.comprobante.field_arca_doc_tipo
+id: comprobante.comprobante_no_fiscal.field_arca_doc_tipo
+field_name: field_arca_doc_tipo
+entity_type: comprobante
+bundle: comprobante_no_fiscal
+label: 'Tipo de documento receptor (DocTipo)'
+description: '80 = CUIT; otros códigos según tabla AFIP (consumidor final, etc.).'
+required: false
+translatable: false
+default_value:
+  -
+    value: 80
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

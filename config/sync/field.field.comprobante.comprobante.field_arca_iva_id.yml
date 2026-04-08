@@ -1,0 +1,25 @@
+uuid: 96fb736b-9ecb-4569-9652-dbc1cf3a1df9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.comprobante.field_arca_iva_id
+    - arca_ws_comprobante.type.comprobante
+id: comprobante.comprobante.field_arca_iva_id
+field_name: field_arca_iva_id
+entity_type: comprobante
+bundle: comprobante
+label: 'IVA — código alícuota (AlicIva Id)'
+description: 'Ej. 5 = 21 % (tabla AFIP). Usar para Factura B u otros con IVA detallado.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 5
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

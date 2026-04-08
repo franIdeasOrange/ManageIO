@@ -1,0 +1,7 @@
+uuid: 6d3e750a-2db4-4bd2-b5de-060d0f6b77a1
+langcode: es
+status: true
+dependencies: {  }
+id: comprobante_no_fiscal
+label: 'Comprobante no fiscal'
+description: 'Comprobante interno sin validez fiscal (tipo X).'

@@ -1,0 +1,21 @@
+uuid: 7afb4cc5-ad96-4c5b-8897-450761670463
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.comprobante.field_arca_mon_id
+    - arca_ws_comprobante.type.comprobante
+id: comprobante.comprobante.field_arca_mon_id
+field_name: field_arca_mon_id
+entity_type: comprobante
+bundle: comprobante
+label: 'Moneda (MonId)'
+description: 'Código de moneda (p. ej. PES).'
+required: false
+translatable: false
+default_value:
+  -
+    value: PES
+default_value_callback: ''
+settings: {  }
+field_type: string

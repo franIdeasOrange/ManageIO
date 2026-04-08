@@ -1,0 +1,23 @@
+uuid: c56fef74-afa6-4623-b8cb-ff76944d3d4f
+langcode: en
+status: true
+dependencies:
+  config:
+    - arca_ws_comprobante.type.comprobante_no_fiscal
+    - field.storage.comprobante.field_arca_cbte_nro
+id: comprobante.comprobante_no_fiscal.field_arca_cbte_nro
+field_name: field_arca_cbte_nro
+entity_type: comprobante
+bundle: comprobante_no_fiscal
+label: 'Número de comprobante (CbteDesde/Hasta)'
+description: 'Dejar vacío o 0 en borrador; tras autorizar suele coincidir con el número asignado por AFIP.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

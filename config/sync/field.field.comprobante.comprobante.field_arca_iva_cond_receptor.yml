@@ -1,0 +1,32 @@
+uuid: d5e6f7a8-b9c0-1234-def0-567890123456
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.comprobante.field_arca_iva_cond_receptor
+    - arca_ws_comprobante.type.comprobante
+    - taxonomy.vocabulary.arca_condicion_iva_receptor
+  module:
+    - arca_ws_comprobante
+    - taxonomy
+id: comprobante.comprobante.field_arca_iva_cond_receptor
+field_name: field_arca_iva_cond_receptor
+entity_type: comprobante
+bundle: comprobante
+label: 'Condición IVA del receptor'
+description: 'Condición frente al IVA según RG 5.616 (WSFE CondicionIVAReceptorId). Elegir según clase de comprobante (A/M/C vs B/C).'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      arca_condicion_iva_receptor: arca_condicion_iva_receptor
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

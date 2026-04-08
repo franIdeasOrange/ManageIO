@@ -1,0 +1,23 @@
+uuid: 153136de-2469-411a-b31d-98c82ef1ccef
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.comprobante.field_arca_imp_iva
+    - arca_ws_comprobante.type.comprobante
+id: comprobante.comprobante.field_arca_imp_iva
+field_name: field_arca_imp_iva
+entity_type: comprobante
+bundle: comprobante
+label: 'Importe IVA (ImpIVA)'
+description: 'Suma de IVA; en Factura C suele ser 0.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

@@ -1,0 +1,19 @@
+uuid: 29ef7bf5-af8b-4ef6-9e66-9a9bd752d7bc
+langcode: es
+status: true
+dependencies:
+  config:
+    - arca_ws_comprobante.type.comprobante_no_fiscal
+    - field.storage.comprobante.field_arca_detalle
+id: comprobante.comprobante_no_fiscal.field_arca_detalle
+field_name: field_arca_detalle
+entity_type: comprobante
+bundle: comprobante_no_fiscal
+label: 'Detalle producto / servicio'
+description: 'Texto largo sin formato para el concepto comercial que se imprime en el comprobante.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

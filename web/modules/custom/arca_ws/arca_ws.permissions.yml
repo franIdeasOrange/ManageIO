@@ -1,0 +1,4 @@
+administer arca ws:
+  title: 'Administrar integración ARCA Web Services'
+  description: 'Configurar ambiente WSAA, emisores fiscales (CUIT + certificados), servicios de negocio y pruebas ARCA/AFIP.'
+  restrict access: true

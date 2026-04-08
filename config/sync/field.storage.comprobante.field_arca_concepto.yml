@@ -1,0 +1,20 @@
+uuid: 2bf9feb9-73d8-4495-b9c8-a69aa1e890fa
+langcode: en
+status: true
+dependencies:
+  module:
+    - arca_ws_comprobante
+id: comprobante.field_arca_concepto
+field_name: field_arca_concepto
+entity_type: comprobante
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

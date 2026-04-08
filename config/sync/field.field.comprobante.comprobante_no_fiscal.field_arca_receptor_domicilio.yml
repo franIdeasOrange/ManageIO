@@ -1,0 +1,22 @@
+uuid: 9622a22f-f9d7-4326-b1fc-360ff7404c27
+langcode: en
+status: true
+dependencies:
+  config:
+    - arca_ws_comprobante.type.comprobante_no_fiscal
+    - field.storage.comprobante.field_arca_receptor_domicilio
+  module:
+    - text
+id: comprobante.comprobante_no_fiscal.field_arca_receptor_domicilio
+field_name: field_arca_receptor_domicilio
+entity_type: comprobante
+bundle: comprobante_no_fiscal
+label: 'Domicilio del receptor'
+description: 'Domicilio fiscal o comercial del comprador en el PDF.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

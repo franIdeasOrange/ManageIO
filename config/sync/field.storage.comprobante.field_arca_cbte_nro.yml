@@ -1,0 +1,20 @@
+uuid: 047d41a4-d0af-4d71-a472-662450c62e98
+langcode: en
+status: true
+dependencies:
+  module:
+    - arca_ws_comprobante
+id: comprobante.field_arca_cbte_nro
+field_name: field_arca_cbte_nro
+entity_type: comprobante
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

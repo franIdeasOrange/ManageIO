@@ -1,0 +1,19 @@
+uuid: 21cb602e-f796-4c77-a5cd-b89843ee9a55
+langcode: en
+status: true
+dependencies:
+  module:
+    - arca_ws_comprobante
+    - text
+id: comprobante.field_arca_observaciones
+field_name: field_arca_observaciones
+entity_type: comprobante
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

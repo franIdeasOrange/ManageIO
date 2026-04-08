@@ -1,0 +1,16 @@
+administer comprobante types:
+  title: 'Administer comprobante types'
+  description: 'Create, edit and delete comprobante types and manage their fields.'
+  restrict access: true
+
+administer comprobantes:
+  title: 'Administer comprobantes'
+  description: 'View, edit and delete all comprobantes regardless of other permissions.'
+  restrict access: true
+
+access comprobantes overview:
+  title: 'Access the comprobantes overview'
+  description: 'View the administrative list of comprobantes.'
+
+permission_callbacks:
+  - \Drupal\arca_ws_comprobante\ComprobantePermissions::comprobanteTypePermissions

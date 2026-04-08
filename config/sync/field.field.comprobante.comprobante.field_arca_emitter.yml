@@ -1,0 +1,24 @@
+uuid: 81df8d2e-ccb7-4318-8a65-eb5ac5122d98
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.comprobante.field_arca_emitter
+    - arca_ws_comprobante.type.comprobante
+  module:
+    - arca_ws
+    - arca_ws_comprobante
+id: comprobante.comprobante.field_arca_emitter
+field_name: field_arca_emitter
+entity_type: comprobante
+bundle: comprobante
+label: 'Emisor fiscal (ARCA WS)'
+description: 'Perfil de CUIT y certificados usado al autorizar el comprobante vía WSFE.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: default
+  handler_settings: {  }
+field_type: entity_reference

@@ -1,0 +1,22 @@
+uuid: 6b9778ca-70a0-4170-8f49-c558afac90b9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.comprobante.field_arca_observaciones
+    - arca_ws_comprobante.type.comprobante
+  module:
+    - text
+id: comprobante.comprobante.field_arca_observaciones
+field_name: field_arca_observaciones
+entity_type: comprobante
+bundle: comprobante
+label: 'Observaciones / detalle técnico'
+description: 'Errores, observaciones u otra salida del web service.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

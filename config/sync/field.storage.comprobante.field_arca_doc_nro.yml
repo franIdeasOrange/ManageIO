@@ -1,0 +1,21 @@
+uuid: 30eee767-61aa-4909-b7f5-e084f7fd4ddd
+langcode: en
+status: true
+dependencies:
+  module:
+    - arca_ws_comprobante
+id: comprobante.field_arca_doc_nro
+field_name: field_arca_doc_nro
+entity_type: comprobante
+type: string
+settings:
+  max_length: 32
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

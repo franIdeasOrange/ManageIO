@@ -1,0 +1,11 @@
+entity.comprobante_type.add_form:
+  route_name: entity.comprobante_type.add_form
+  title: 'Add comprobante type'
+  appears_on:
+    - entity.comprobante_type.collection
+
+entity.comprobante.add_page:
+  route_name: entity.comprobante.add_page
+  title: 'Add comprobante'
+  appears_on:
+    - entity.comprobante.collection

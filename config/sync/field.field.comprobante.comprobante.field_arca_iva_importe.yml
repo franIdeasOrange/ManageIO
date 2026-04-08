@@ -1,0 +1,23 @@
+uuid: 282d5fe5-959d-45ed-9daf-56d10293f177
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.comprobante.field_arca_iva_importe
+    - arca_ws_comprobante.type.comprobante
+id: comprobante.comprobante.field_arca_iva_importe
+field_name: field_arca_iva_importe
+entity_type: comprobante
+bundle: comprobante
+label: 'IVA — importe por alícuota (Importe)'
+description: 'Suele coincidir con ImpIVA si hay una sola alícuota.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal
