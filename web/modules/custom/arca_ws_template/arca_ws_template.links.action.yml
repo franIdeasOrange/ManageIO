@@ -1,0 +1,11 @@
+FacturaTemplate.type_add:
+  title: 'Add factura_template type'
+  route_name: entity.FacturaTemplate_type.add_form
+  appears_on:
+    - entity.FacturaTemplate_type.collection
+
+FacturaTemplate.add_page:
+  title: 'Add factura_template'
+  route_name: entity.FacturaTemplate.add_page
+  appears_on:
+    - entity.FacturaTemplate.collection

@@ -1,0 +1,14 @@
+uuid: 2a8fd57b-66c7-4016-9279-f62f258159e2
+langcode: es
+status: true
+dependencies:
+  config:
+    - user.role.gestion_de_comprobantes
+  module:
+    - user
+id: user_add_role_action.gestion_de_comprobantes
+label: 'Añade el rol Gestion de Comprobantes al(los) usuario(s) seleccionado(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: gestion_de_comprobantes

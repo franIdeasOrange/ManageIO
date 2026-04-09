@@ -1,0 +1,7 @@
+name: 'ARCA WS Template'
+type: module
+description: 'Plantillas de facturación para comprobantes'
+package: Custom
+core_version_requirement: ^10 || ^11
+dependencies:
+  - arca_ws_comprobante:arca_ws_comprobante

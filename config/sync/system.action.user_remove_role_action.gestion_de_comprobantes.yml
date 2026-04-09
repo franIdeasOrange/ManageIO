@@ -1,0 +1,14 @@
+uuid: 938a7783-1153-4571-8d9e-53f90edeb520
+langcode: es
+status: true
+dependencies:
+  config:
+    - user.role.gestion_de_comprobantes
+  module:
+    - user
+id: user_remove_role_action.gestion_de_comprobantes
+label: 'Elimina el rol Gestion de Comprobantes al(los) usuario(s) seleccionado(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: gestion_de_comprobantes

@@ -1,0 +1,12 @@
+administer FacturaTemplate types:
+  title: 'Administer factura_template types'
+  description: 'Maintain the types of FacturaTemplate entity.'
+  restrict access: true
+view FacturaTemplate:
+  title: 'View factura_template'
+edit FacturaTemplate:
+  title: 'Edit factura_template'
+delete FacturaTemplate:
+  title: 'Delete factura_template'
+create FacturaTemplate:
+  title: 'Create factura_template'

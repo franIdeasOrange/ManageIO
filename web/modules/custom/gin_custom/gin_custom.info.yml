@@ -1,0 +1,7 @@
+name: 'Gin Custom'
+type: module
+description: 'Custom admin enhancements for Gin theme.'
+package: Custom
+core_version_requirement: ^10 || ^11
+dependencies:
+  - gin_toolbar:gin_toolbar

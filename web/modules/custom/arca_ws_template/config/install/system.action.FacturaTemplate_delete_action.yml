@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - arca_ws_template
+id: FacturaTemplate_delete_action
+label: 'Delete factura_templates'
+type: FacturaTemplate
+plugin: entity:delete_action:FacturaTemplate
+configuration: {  }

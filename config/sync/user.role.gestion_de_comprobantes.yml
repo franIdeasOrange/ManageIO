@@ -1,0 +1,37 @@
+uuid: 68fe2c4b-de9e-4664-8839-fbc1184fae9e
+langcode: es
+status: true
+dependencies:
+  config:
+    - arca_ws_comprobante.type.comprobante
+    - arca_ws_comprobante.type.comprobante_no_fiscal
+  module:
+    - arca_ws_comprobante
+    - contextual
+    - node
+    - shortcut
+    - system
+    - toolbar
+id: gestion_de_comprobantes
+label: 'Gestion de Comprobantes'
+weight: 4
+is_admin: false
+permissions:
+  - 'access administration pages'
+  - 'access comprobantes overview'
+  - 'access content overview'
+  - 'access contextual links'
+  - 'access shortcuts'
+  - 'access toolbar'
+  - 'access user profiles'
+  - 'create comprobante comprobante'
+  - 'create comprobante_no_fiscal comprobante'
+  - 'delete any comprobante comprobante'
+  - 'delete any comprobante_no_fiscal comprobante'
+  - 'edit any comprobante comprobante'
+  - 'edit any comprobante_no_fiscal comprobante'
+  - 'view comprobante comprobante'
+  - 'view comprobante_no_fiscal comprobante'
+  - 'view own unpublished comprobante comprobante'
+  - 'view own unpublished comprobante_no_fiscal comprobante'
+  - 'view the administration theme'
