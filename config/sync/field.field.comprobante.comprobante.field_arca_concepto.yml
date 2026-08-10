@@ -1,25 +1,31 @@
 uuid: 027a8cab-04c5-44ec-bb9d-2edf34cdc38f
-langcode: en
+langcode: es
 status: true
 dependencies:
   config:
     - field.storage.comprobante.field_arca_concepto
     - arca_ws_comprobante.type.comprobante
+    - taxonomy.vocabulary.arca_concepto
+  module:
+    - taxonomy
 id: comprobante.comprobante.field_arca_concepto
 field_name: field_arca_concepto
 entity_type: comprobante
 bundle: comprobante
-label: Concepto
-description: '1 productos, 2 servicios, 3 productos y servicios (AFIP). Si elegís «Concepto AFIP (taxonomía)», ese valor tiene prioridad. Para concepto 2 o 3 completá el período de servicio (FchServDesde/Hasta).'
+label: 'Concepto AFIP'
+description: 'Productos (1), servicios (2) o productos y servicios (3) según WSFE. Para 2 o 3 completá el período de servicio (FchServDesde/Hasta) y el vencimiento del pago.'
 required: false
 translatable: false
-default_value:
-  -
-    value: 1
+default_value: {  }
 default_value_callback: ''
 settings:
-  min: null
-  max: null
-  prefix: ''
-  suffix: ''
-field_type: integer
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      arca_concepto: arca_concepto
+    sort:
+      field: field_arca_afip_id
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

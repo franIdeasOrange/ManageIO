@@ -1,0 +1,11 @@
+uuid: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+langcode: es
+status: true
+dependencies:
+  module:
+    - arca_ws_comprobante
+id: comprobante.monthly_copy
+label: 'Copia mensual (paso intermedio)'
+description: 'Campos reducidos para revisar y ajustar el borrador antes del formulario completo.'
+targetEntityType: comprobante
+cache: true

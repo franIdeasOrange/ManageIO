@@ -1,25 +1,29 @@
 uuid: d5d51d1e-3306-477c-adad-b1c99dd891bf
-langcode: en
+langcode: es
 status: true
 dependencies:
   config:
-    - field.storage.comprobante.field_arca_cbte_tipo
     - arca_ws_comprobante.type.comprobante
+    - field.storage.comprobante.field_arca_cbte_tipo
+    - taxonomy.vocabulary.arca_cbte_tipo
 id: comprobante.comprobante.field_arca_cbte_tipo
 field_name: field_arca_cbte_tipo
 entity_type: comprobante
 bundle: comprobante
 label: 'Tipo de comprobante (CbteTipo)'
-description: 'Código AFIP: 6 Factura B, 11 Factura C, 1 Factura A, etc.'
+description: 'Elegí el tipo según WSFE (código en el término: field_arca_afip_id).'
 required: false
 translatable: false
-default_value:
-  -
-    value: 6
+default_value: {  }
 default_value_callback: ''
 settings:
-  min: null
-  max: null
-  prefix: ''
-  suffix: ''
-field_type: integer
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      arca_cbte_tipo: arca_cbte_tipo
+    sort:
+      field: field_arca_afip_id
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

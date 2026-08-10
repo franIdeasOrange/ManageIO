@@ -10,11 +10,10 @@ dependencies:
     - field.field.comprobante.comprobante.field_arca_cbte_nro
     - field.field.comprobante.comprobante.field_arca_cbte_tipo
     - field.field.comprobante.comprobante.field_arca_concepto
-    - field.field.comprobante.comprobante.field_arca_concepto_ref
     - field.field.comprobante.comprobante.field_arca_condicion_venta
+    - field.field.comprobante.comprobante.field_arca_detalle
     - field.field.comprobante.comprobante.field_arca_doc_nro
     - field.field.comprobante.comprobante.field_arca_doc_tipo
-    - field.field.comprobante.comprobante.field_arca_detalle
     - field.field.comprobante.comprobante.field_arca_emitter
     - field.field.comprobante.comprobante.field_arca_fch_serv_desde
     - field.field.comprobante.comprobante.field_arca_fch_serv_hasta
@@ -40,31 +39,11 @@ dependencies:
   module:
     - datetime
     - text
-    - user
 id: comprobante.comprobante.default
 targetEntityType: comprobante
 bundle: comprobante
 mode: default
 content:
-  created:
-    type: timestamp
-    label: inline
-    settings:
-      date_format: medium
-      custom_date_format: ''
-      timezone: ''
-      tooltip:
-        date_format: long
-        custom_date_format: ''
-      time_diff:
-        enabled: false
-        future_format: '@interval hence'
-        past_format: '@interval ago'
-        granularity: 2
-        refresh: 60
-    third_party_settings: {  }
-    weight: 10
-    region: content
   field_arca_cae:
     type: string
     label: above
@@ -97,24 +76,14 @@ content:
     weight: 23
     region: content
   field_arca_cbte_tipo:
-    type: number_integer
+    type: entity_reference_label
     label: above
     settings:
-      thousand_separator: ''
-      prefix_suffix: true
+      link: false
     third_party_settings: {  }
     weight: 22
     region: content
   field_arca_concepto:
-    type: number_integer
-    label: above
-    settings:
-      thousand_separator: ''
-      prefix_suffix: true
-    third_party_settings: {  }
-    weight: 25
-    region: content
-  field_arca_concepto_ref:
     type: entity_reference_label
     label: above
     settings:
@@ -145,11 +114,10 @@ content:
     weight: 30
     region: content
   field_arca_doc_tipo:
-    type: number_integer
+    type: entity_reference_label
     label: above
     settings:
-      thousand_separator: ''
-      prefix_suffix: true
+      link: false
     third_party_settings: {  }
     weight: 29
     region: content
@@ -271,11 +239,10 @@ content:
     weight: 31
     region: content
   field_arca_iva_id:
-    type: number_integer
+    type: entity_reference_label
     label: above
     settings:
-      thousand_separator: ''
-      prefix_suffix: true
+      link: false
     third_party_settings: {  }
     weight: 40
     region: content
@@ -302,9 +269,10 @@ content:
     weight: 39
     region: content
   field_arca_mon_id:
-    type: string
+    type: entity_reference_label
     label: above
-    settings: {  }
+    settings:
+      link: false
     third_party_settings: {  }
     weight: 38
     region: content
@@ -356,33 +324,19 @@ content:
     region: content
   label:
     type: string
-    label: hidden
+    label: above
     settings:
       link_to_entity: false
     third_party_settings: {  }
     weight: -10
     region: content
-  status:
-    type: boolean
-    label: inline
-    settings:
-      format: enabled-disabled
-      format_custom_false: ''
-      format_custom_true: ''
-    third_party_settings: {  }
-    weight: 15
-    region: content
-  uid:
-    type: author
-    label: inline
-    settings: {  }
-    third_party_settings: {  }
-    weight: 0
-    region: content
 hidden:
   bundle: true
   changed: true
+  created: true
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
   langcode: true
+  status: true
+  uid: true

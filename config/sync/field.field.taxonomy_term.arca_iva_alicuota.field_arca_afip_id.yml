@@ -1,0 +1,23 @@
+uuid: c3e4a5b6-7d8f-9012-cdef-cccccccccccc
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_arca_afip_id
+    - taxonomy.vocabulary.arca_iva_alicuota
+id: taxonomy_term.arca_iva_alicuota.field_arca_afip_id
+field_name: field_arca_afip_id
+entity_type: taxonomy_term
+bundle: arca_iva_alicuota
+label: 'ID AFIP (AlicIva)'
+description: 'Código numérico AlicIva.Id en WSFE.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

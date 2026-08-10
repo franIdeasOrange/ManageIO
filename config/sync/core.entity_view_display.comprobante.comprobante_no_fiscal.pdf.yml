@@ -8,11 +8,10 @@ dependencies:
     - field.field.comprobante.comprobante_no_fiscal.field_arca_cbte_fch
     - field.field.comprobante.comprobante_no_fiscal.field_arca_cbte_nro
     - field.field.comprobante.comprobante_no_fiscal.field_arca_concepto
-    - field.field.comprobante.comprobante_no_fiscal.field_arca_concepto_ref
     - field.field.comprobante.comprobante_no_fiscal.field_arca_condicion_venta
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_detalle
     - field.field.comprobante.comprobante_no_fiscal.field_arca_doc_nro
     - field.field.comprobante.comprobante_no_fiscal.field_arca_doc_tipo
-    - field.field.comprobante.comprobante_no_fiscal.field_arca_detalle
     - field.field.comprobante.comprobante_no_fiscal.field_arca_emitter
     - field.field.comprobante.comprobante_no_fiscal.field_arca_imp_neto
     - field.field.comprobante.comprobante_no_fiscal.field_arca_imp_total
@@ -22,7 +21,6 @@ dependencies:
     - field.field.comprobante.comprobante_no_fiscal.field_arca_receptor_razon
   module:
     - datetime
-    - text
 id: comprobante.comprobante_no_fiscal.pdf
 targetEntityType: comprobante
 bundle: comprobante_no_fiscal
@@ -86,7 +84,6 @@ hidden:
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
   field_arca_concepto: true
-  field_arca_concepto_ref: true
   field_arca_condicion_venta: true
   field_arca_doc_nro: true
   field_arca_doc_tipo: true

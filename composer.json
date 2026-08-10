@@ -12,6 +12,10 @@
         {
             "type": "composer",
             "url": "https://packages.drupal.org/8"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/franIdeasOrange/arca-ws-module.git"
         }
     ],
     "require": {
@@ -32,7 +36,8 @@
         "drupal/token": "^1.17",
         "drupal/views_bulk_operations": "^4.4",
         "drush/drush": "^13.7",
-        "endroid/qr-code": "^6"
+        "endroid/qr-code": "^6",
+        "ideasorange/arca-ws": "^1.4"
     },
     "conflict": {
         "drupal/drupal": "*"

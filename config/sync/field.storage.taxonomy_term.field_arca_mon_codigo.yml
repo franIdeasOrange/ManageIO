@@ -1,0 +1,21 @@
+uuid: b2c3d4e5-f6a7-8901-bcde-f12345678901
+langcode: es
+status: true
+dependencies:
+  module:
+    - taxonomy
+id: taxonomy_term.field_arca_mon_codigo
+field_name: field_arca_mon_codigo
+entity_type: taxonomy_term
+type: string
+settings:
+  max_length: 3
+  case_sensitive: false
+  is_ascii: true
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,3 +1,0 @@
-environment: homologacion
-wsaa_endpoint_homologacion: 'https://wsaahomo.afip.gov.ar/ws/services/LoginCms'
-wsaa_endpoint_production: 'https://wsaa.afip.gov.ar/ws/services/LoginCms'

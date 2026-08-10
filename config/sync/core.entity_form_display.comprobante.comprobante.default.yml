@@ -10,11 +10,10 @@ dependencies:
     - field.field.comprobante.comprobante.field_arca_cbte_nro
     - field.field.comprobante.comprobante.field_arca_cbte_tipo
     - field.field.comprobante.comprobante.field_arca_concepto
-    - field.field.comprobante.comprobante.field_arca_concepto_ref
     - field.field.comprobante.comprobante.field_arca_condicion_venta
+    - field.field.comprobante.comprobante.field_arca_detalle
     - field.field.comprobante.comprobante.field_arca_doc_nro
     - field.field.comprobante.comprobante.field_arca_doc_tipo
-    - field.field.comprobante.comprobante.field_arca_detalle
     - field.field.comprobante.comprobante.field_arca_emitter
     - field.field.comprobante.comprobante.field_arca_fch_serv_desde
     - field.field.comprobante.comprobante.field_arca_fch_serv_hasta
@@ -81,28 +80,16 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_arca_cbte_tipo:
-    type: number
+    type: options_select
     weight: 22
     region: content
-    settings:
-      placeholder: '6 / 11 / …'
+    settings: {  }
     third_party_settings: {  }
   field_arca_concepto:
-    type: number
+    type: options_select
     weight: 25
     region: content
-    settings:
-      placeholder: '1 / 2 / 3 (si no usás taxonomía)'
-    third_party_settings: {  }
-  field_arca_concepto_ref:
-    type: entity_reference_autocomplete
-    weight: 24
-    region: content
-    settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
+    settings: {  }
     third_party_settings: {  }
   field_arca_condicion_venta:
     type: string_textfield
@@ -129,11 +116,10 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_arca_doc_tipo:
-    type: number
+    type: options_select
     weight: 29
     region: content
-    settings:
-      placeholder: ''
+    settings: {  }
     third_party_settings: {  }
   field_arca_emitter:
     type: entity_reference_autocomplete
@@ -223,11 +209,10 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_arca_iva_id:
-    type: number
+    type: options_select
     weight: 40
     region: content
-    settings:
-      placeholder: ''
+    settings: {  }
     third_party_settings: {  }
   field_arca_iva_importe:
     type: number
@@ -244,12 +229,10 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_arca_mon_id:
-    type: string_textfield
+    type: options_select
     weight: 38
     region: content
-    settings:
-      size: 8
-      placeholder: PES
+    settings: {  }
     third_party_settings: {  }
   field_arca_observaciones:
     type: text_textarea
@@ -300,14 +283,6 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  label:
-    type: string_textfield
-    weight: -10
-    region: content
-    settings:
-      size: 60
-      placeholder: ''
-    third_party_settings: {  }
   status:
     type: boolean_checkbox
     weight: 120
@@ -328,4 +303,5 @@ content:
 hidden:
   bundle: true
   changed: true
+  label: true
   langcode: true

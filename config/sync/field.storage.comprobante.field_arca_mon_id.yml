@@ -4,14 +4,13 @@ status: true
 dependencies:
   module:
     - arca_ws_comprobante
+    - taxonomy
 id: comprobante.field_arca_mon_id
 field_name: field_arca_mon_id
 entity_type: comprobante
-type: string
+type: entity_reference
 settings:
-  max_length: 3
-  case_sensitive: false
-  is_ascii: false
+  target_type: taxonomy_term
 module: core
 locked: false
 cardinality: 1

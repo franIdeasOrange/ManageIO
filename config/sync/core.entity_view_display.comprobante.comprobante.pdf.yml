@@ -11,11 +11,10 @@ dependencies:
     - field.field.comprobante.comprobante.field_arca_cbte_nro
     - field.field.comprobante.comprobante.field_arca_cbte_tipo
     - field.field.comprobante.comprobante.field_arca_concepto
-    - field.field.comprobante.comprobante.field_arca_concepto_ref
     - field.field.comprobante.comprobante.field_arca_condicion_venta
+    - field.field.comprobante.comprobante.field_arca_detalle
     - field.field.comprobante.comprobante.field_arca_doc_nro
     - field.field.comprobante.comprobante.field_arca_doc_tipo
-    - field.field.comprobante.comprobante.field_arca_detalle
     - field.field.comprobante.comprobante.field_arca_emitter
     - field.field.comprobante.comprobante.field_arca_fch_serv_desde
     - field.field.comprobante.comprobante.field_arca_fch_serv_hasta
@@ -78,24 +77,14 @@ content:
     weight: 23
     region: content
   field_arca_cbte_tipo:
-    type: number_integer
+    type: entity_reference_label
     label: above
     settings:
-      thousand_separator: ''
-      prefix_suffix: true
+      link: false
     third_party_settings: {  }
     weight: 22
     region: content
   field_arca_concepto:
-    type: number_integer
-    label: above
-    settings:
-      thousand_separator: ''
-      prefix_suffix: true
-    third_party_settings: {  }
-    weight: 25
-    region: content
-  field_arca_concepto_ref:
     type: entity_reference_label
     label: above
     settings:
@@ -118,11 +107,10 @@ content:
     weight: 30
     region: content
   field_arca_doc_tipo:
-    type: number_integer
+    type: entity_reference_label
     label: above
     settings:
-      thousand_separator: ''
-      prefix_suffix: true
+      link: false
     third_party_settings: {  }
     weight: 29
     region: content
@@ -244,11 +232,10 @@ content:
     weight: 31
     region: content
   field_arca_iva_id:
-    type: number_integer
+    type: entity_reference_label
     label: above
     settings:
-      thousand_separator: ''
-      prefix_suffix: true
+      link: false
     third_party_settings: {  }
     weight: 40
     region: content
@@ -275,9 +262,10 @@ content:
     weight: 39
     region: content
   field_arca_mon_id:
-    type: string
+    type: entity_reference_label
     label: above
-    settings: {  }
+    settings:
+      link: false
     third_party_settings: {  }
     weight: 38
     region: content

@@ -1,8 +1,0 @@
-uuid: a1c2e3f4-5b6d-7890-abcd-ef1234567890
-langcode: en
-status: true
-dependencies: {  }
-name: 'ARCA — Concepto del comprobante'
-vid: arca_concepto
-description: 'Tipos de concepto WSFE (FEParamGetTiposConcepto): 1 productos, 2 servicios, 3 productos y servicios. El ID AFIP se guarda en cada término.'
-weight: 0

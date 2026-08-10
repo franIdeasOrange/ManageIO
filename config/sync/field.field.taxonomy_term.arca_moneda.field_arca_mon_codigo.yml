@@ -1,0 +1,19 @@
+uuid: d4e5f6a7-b8c9-0123-def0-dddddddddddd
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_arca_mon_codigo
+    - taxonomy.vocabulary.arca_moneda
+id: taxonomy_term.arca_moneda.field_arca_mon_codigo
+field_name: field_arca_mon_codigo
+entity_type: taxonomy_term
+bundle: arca_moneda
+label: 'Código MonId (WSFE)'
+description: 'Tres letras enviadas en MonId (p. ej. PES).'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

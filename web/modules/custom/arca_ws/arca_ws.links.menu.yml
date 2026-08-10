@@ -1,6 +1,0 @@
-arca_ws.settings:
-  title: 'ARCA Web Services'
-  description: 'Configuración WSAA y servicios de negocio ARCA.'
-  parent: system.admin_config_services
-  route_name: arca_ws.settings
-  weight: 50

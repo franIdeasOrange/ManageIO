@@ -1,5 +1,0 @@
-entity.comprobante.collection:
-  title: 'Comprobantes'
-  route_name: entity.comprobante.collection
-  base_route: system.admin_content
-  weight: 8

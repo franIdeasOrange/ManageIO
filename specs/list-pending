@@ -1,0 +1,125 @@
+#!/usr/bin/env bash
+# Lista tareas pendientes desde specs/modules/TASKS_*.md
+# Uso: ./specs/list-pending [--json]
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+TASKS_DIR="$ROOT/specs/modules"
+JSON=0
+
+if [[ "${1:-}" == "--json" ]]; then
+  JSON=1
+fi
+
+if [[ ! -d "$TASKS_DIR" ]]; then
+  if [[ "$JSON" -eq 1 ]]; then
+    echo '{"modules_active":[],"checklist_pending":[],"oleadas_pendientes":[]}'
+  else
+    echo "No hay specs/modules aún."
+  fi
+  exit 0
+fi
+
+# --- Frontmatter status (in_progress / pending) ---
+declare -A MODULE_STATUS
+while IFS= read -r file; do
+  base="$(basename "$file")"
+  status="$(awk '/^---$/{c++; next} c==1 && /^status:/{sub(/^status:[[:space:]]*/,""); print; exit}' "$file" 2>/dev/null || true)"
+  if [[ -n "$status" && "$status" != "done" ]]; then
+    MODULE_STATUS["$base"]="$status"
+  fi
+done < <(find "$TASKS_DIR" -maxdepth 1 -name 'TASKS_*.md' -print 2>/dev/null | sort)
+
+# --- Checklist items: - [ ] **ID** — Title ---
+pending_checks=()
+while IFS= read -r line; do
+  pending_checks+=("$line")
+done < <(grep -hE '^- \[ \] \*\*[A-Za-z0-9_-]+\*\*' "$TASKS_DIR"/TASKS_*.md 2>/dev/null | sed 's/^- \[ \] //' || true)
+
+# --- Oleadas legacy: > **Estado:** pendiente ---
+pending_waves=()
+while IFS= read -r ctx; do
+  pending_waves+=("$ctx")
+done < <(
+  for f in "$TASKS_DIR"/TASKS_*.md; do
+    [[ -f "$f" ]] || continue
+    bn="$(basename "$f")"
+    awk -v file="$bn" '
+      /^## Oleada|^## [A-Z].*[Oo]leada/ { wave=$0; sub(/^##[[:space:]]+/,"",wave); next }
+      /> \*\*Estado:\*\* pendiente/ { if (wave != "") print file " | " wave }
+    ' "$f"
+  done 2>/dev/null | sort -u
+)
+
+if [[ "$JSON" -eq 1 ]]; then
+  echo '{'
+  echo '  "modules_active": ['
+  first=1
+  for k in $(printf '%s\n' "${!MODULE_STATUS[@]}" | sort); do
+    [[ $first -eq 1 ]] || echo ','
+    first=0
+    printf '    {"file": "%s", "status": "%s"}' "$k" "${MODULE_STATUS[$k]}"
+  done
+  echo ''
+  echo '  ],'
+  echo '  "checklist_pending": ['
+  first=1
+  for item in "${pending_checks[@]:-}"; do
+    [[ $first -eq 1 ]] || echo ','
+    first=0
+    esc="${item//\\/\\\\}"
+    esc="${esc//\"/\\\"}"
+    printf '    "%s"' "$esc"
+  done
+  echo ''
+  echo '  ],'
+  echo '  "oleadas_pendientes": ['
+  first=1
+  for item in "${pending_waves[@]:-}"; do
+    [[ $first -eq 1 ]] || echo ','
+    first=0
+    esc="${item//\\/\\\\}"
+    esc="${esc//\"/\\\"}"
+    printf '    "%s"' "$esc"
+  done
+  echo ''
+  echo '  ]'
+  echo '}'
+  exit 0
+fi
+
+echo "=== Tareas pendientes (specs) ==="
+echo ""
+
+module_status_keys=("${!MODULE_STATUS[@]}")
+if (( ${#module_status_keys[@]} > 0 )); then
+  echo "Módulos con fase activa (frontmatter status ≠ done):"
+  for k in $(printf '%s\n' "${module_status_keys[@]}" | sort); do
+    echo "  - $k (${MODULE_STATUS[$k]})"
+  done
+  echo ""
+fi
+
+if [[ ${#pending_checks[@]} -gt 0 ]]; then
+  echo "Checklist (- [ ]):"
+  for item in "${pending_checks[@]}"; do
+    echo "  - $item"
+  done
+  echo ""
+else
+  echo "Checklist: (ninguna tarea - [ ] encontrada)"
+  echo ""
+fi
+
+if [[ ${#pending_waves[@]} -gt 0 ]]; then
+  echo "Oleadas legacy (Estado: pendiente):"
+  for item in "${pending_waves[@]}"; do
+    echo "  - $item"
+  done
+  echo ""
+fi
+
+total=$((${#pending_checks[@]} + ${#pending_waves[@]}))
+echo "Total ítems pendientes: $total"
+echo ""
+echo "Índice: specs/PENDING.md | Spec general: specs/SPEC_general.md"

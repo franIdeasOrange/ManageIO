@@ -7,11 +7,10 @@ dependencies:
     - field.field.comprobante.comprobante_no_fiscal.field_arca_cbte_fch
     - field.field.comprobante.comprobante_no_fiscal.field_arca_cbte_nro
     - field.field.comprobante.comprobante_no_fiscal.field_arca_concepto
-    - field.field.comprobante.comprobante_no_fiscal.field_arca_concepto_ref
     - field.field.comprobante.comprobante_no_fiscal.field_arca_condicion_venta
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_detalle
     - field.field.comprobante.comprobante_no_fiscal.field_arca_doc_nro
     - field.field.comprobante.comprobante_no_fiscal.field_arca_doc_tipo
-    - field.field.comprobante.comprobante_no_fiscal.field_arca_detalle
     - field.field.comprobante.comprobante_no_fiscal.field_arca_emitter
     - field.field.comprobante.comprobante_no_fiscal.field_arca_imp_neto
     - field.field.comprobante.comprobante_no_fiscal.field_arca_imp_total
@@ -45,21 +44,12 @@ content:
     weight: 0
     region: content
   field_arca_concepto:
-    type: number_integer
-    label: above
-    settings:
-      thousand_separator: ''
-      prefix_suffix: true
-    third_party_settings: {  }
-    weight: 9
-    region: content
-  field_arca_concepto_ref:
     type: entity_reference_label
     label: above
     settings:
       link: false
     third_party_settings: {  }
-    weight: 8
+    weight: 9
     region: content
   field_arca_condicion_venta:
     type: string
@@ -67,14 +57,14 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 6
+    weight: 7
     region: content
   field_arca_detalle:
     type: basic_string
     label: above
     settings: {  }
     third_party_settings: {  }
-    weight: 6
+    weight: 8
     region: content
   field_arca_doc_nro:
     type: string
@@ -85,11 +75,10 @@ content:
     weight: 5
     region: content
   field_arca_doc_tipo:
-    type: number_integer
+    type: entity_reference_label
     label: above
     settings:
-      thousand_separator: ''
-      prefix_suffix: true
+      link: false
     third_party_settings: {  }
     weight: 4
     region: content
@@ -135,10 +124,10 @@ content:
     weight: 13
     region: content
   field_arca_mon_id:
-    type: string
+    type: entity_reference_label
     label: above
     settings:
-      link_to_entity: false
+      link: false
     third_party_settings: {  }
     weight: 12
     region: content
@@ -147,7 +136,7 @@ content:
     label: above
     settings: {  }
     third_party_settings: {  }
-    weight: 7
+    weight: 6
     region: content
   field_arca_receptor_razon:
     type: string
@@ -159,7 +148,7 @@ content:
     region: content
   label:
     type: string
-    label: hidden
+    label: above
     settings:
       link_to_entity: false
     third_party_settings: {  }

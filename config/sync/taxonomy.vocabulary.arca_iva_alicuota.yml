@@ -1,0 +1,9 @@
+uuid: d4f5b2d7-345a-400d-b2d9-20b95f483525
+langcode: es
+status: true
+dependencies: {  }
+name: 'ARCA — Alícuota IVA (AlicIva.Id)'
+vid: arca_iva_alicuota
+description: 'Códigos de alícuota IVA en FECAEDetRequest.Iva.AlicIva.Id. El ID AFIP va en field_arca_afip_id de cada término.'
+weight: 0
+new_revision: false
