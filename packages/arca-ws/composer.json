@@ -1,0 +1,20 @@
+{
+    "name": "ideasorange/arca-ws",
+    "description": "Integración Drupal con servicios ARCA/AFIP (WSAA, padrón, WSFE), comprobantes electrónicos y plantillas de facturación.",
+    "type": "drupal-module",
+    "license": "proprietary",
+    "version": "1.5.0",
+    "authors": [
+        {
+            "name": "ideasOrange",
+            "homepage": "https://ideasorange.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.3",
+        "drupal/core": "^11"
+    },
+    "extra": {
+        "installer-name": "arca_ws"
+    }
+}

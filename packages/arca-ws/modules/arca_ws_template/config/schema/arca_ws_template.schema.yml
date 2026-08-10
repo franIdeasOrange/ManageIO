@@ -1,0 +1,19 @@
+arca_ws_template.type.*:
+  type: config_entity
+  label: 'Tipo de plantilla de factura'
+  mapping:
+    id:
+      type: string
+      label: ID
+    uuid:
+      type: string
+      label: UUID
+    label:
+      type: label
+      label: Label
+    description:
+      type: text
+      label: Description
+    status:
+      type: boolean
+      label: Status

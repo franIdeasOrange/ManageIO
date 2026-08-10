@@ -1,0 +1,29 @@
+services:
+  logger.channel.arca_ws_comprobante:
+    parent: logger.channel_base
+    arguments: ['arca_ws_comprobante']
+
+  arca_ws_comprobante.wsfe_issuer:
+    class: Drupal\arca_ws_comprobante\Wsfe\ComprobanteWsfeIssuer
+    arguments:
+      - '@config.factory'
+      - '@state'
+      - '@stream_wrapper_manager'
+      - '@entity_type.manager'
+      - '@logger.channel.arca_ws_comprobante'
+      - '@arca_ws.wsfe_client'
+      - '@arca_ws.wsaa_ticket_resolver'
+
+  arca_ws_comprobante.no_fiscal_sequence_assigner:
+    class: Drupal\arca_ws_comprobante\NoFiscal\NoFiscalSequenceAssigner
+    arguments:
+      - '@state'
+      - '@lock'
+
+  arca_ws_comprobante.pdf_invoice:
+    class: Drupal\arca_ws_comprobante\Pdf\ComprobantePdfInvoiceBuilder
+
+  arca_ws_comprobante.entity_print_css:
+    class: Drupal\arca_ws_comprobante\EventSubscriber\ComprobanteEntityPrintCssSubscriber
+    tags:
+      - { name: event_subscriber }

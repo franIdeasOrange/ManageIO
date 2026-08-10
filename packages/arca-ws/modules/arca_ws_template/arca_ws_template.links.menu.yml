@@ -1,0 +1,13 @@
+entity.factura_template.collection:
+  title: 'Plantillas de factura'
+  description: 'Plantillas por cliente para generar comprobantes'
+  route_name: entity.factura_template.collection
+  parent: system.admin_content
+  weight: 20
+
+entity.factura_template_type.collection:
+  title: 'Tipos de plantilla de factura'
+  description: 'Bundles de plantillas de factura'
+  route_name: entity.factura_template_type.collection
+  parent: system.admin_structure
+  weight: 30

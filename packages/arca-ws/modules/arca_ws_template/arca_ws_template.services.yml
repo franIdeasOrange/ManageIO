@@ -1,0 +1,16 @@
+services:
+  arca_ws_template.billing_period_calculator:
+    class: Drupal\arca_ws_template\Billing\BillingPeriodCalculator
+  arca_ws_template.detail_token_replacer:
+    class: Drupal\arca_ws_template\Billing\DetailTokenReplacer
+  arca_ws_template.comprobante_applicator:
+    class: Drupal\arca_ws_template\Billing\FacturaTemplateComprobanteApplicator
+    arguments:
+      - '@entity_type.manager'
+      - '@arca_ws_template.billing_period_calculator'
+      - '@arca_ws_template.detail_token_replacer'
+      - '@datetime.time'
+      - '@logger.channel.arca_ws_template'
+  logger.channel.arca_ws_template:
+    parent: logger.channel_base
+    arguments: ['arca_ws_template']

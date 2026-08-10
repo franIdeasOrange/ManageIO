@@ -1,0 +1,41 @@
+uuid: a3c4e5f6-7b89-9012-6789-123456789012
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.arca_concepto.field_arca_afip_id
+    - taxonomy.vocabulary.arca_concepto
+  module:
+    - text
+id: taxonomy_term.arca_concepto.default
+targetEntityType: taxonomy_term
+bundle: arca_concepto
+mode: default
+content:
+  name:
+    type: string
+    label: hidden
+    weight: 0
+    region: content
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+  description:
+    type: text_default
+    label: hidden
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_arca_afip_id:
+    type: number_integer
+    label: above
+    weight: 2
+    region: content
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+hidden:
+  langcode: true
+  search_api_excerpt: true

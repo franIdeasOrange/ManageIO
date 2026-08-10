@@ -19,7 +19,7 @@ specs/
 
 | Feature | Spec | Tareas |
 |---------|------|--------|
-| _(ninguno aún)_ | — | — |
+| Plantillas de facturación | [SPEC_billing_templates.md](modules/SPEC_billing_templates.md) | [fase1](modules/TASKS_billing_templates_fase1.md) |
 
 ## Uso
 

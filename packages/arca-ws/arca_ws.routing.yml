@@ -1,0 +1,19 @@
+arca_ws.settings:
+  path: '/admin/config/services/arca-ws'
+  defaults:
+    _form: '\Drupal\arca_ws\Form\ArcaWsSettingsForm'
+    _title: 'ARCA Web Services'
+  requirements:
+    _permission: 'administer arca ws'
+
+arca_ws.arca_service.test:
+  path: '/admin/config/services/arca-ws/services/manage/{arca_service}/test'
+  defaults:
+    _form: '\Drupal\arca_ws\Form\ArcaServiceTestForm'
+    _title: 'Probar servicio ARCA'
+  options:
+    parameters:
+      arca_service:
+        type: entity:arca_service
+  requirements:
+    _permission: 'administer arca ws'

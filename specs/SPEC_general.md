@@ -51,3 +51,7 @@ Lineamientos que aplican a **todo el proyecto**. Specs de features en `specs/mod
 
 Nuevos features: `SPEC_{nombre}.md` + `TASKS_{nombre}_{fase}.md` en `specs/modules/`.
 Actualizar este índice, `README.md` y `PENDING.md` al agregar un feature.
+
+| Feature | Spec | Tareas |
+|---------|------|--------|
+| Plantillas de facturación | [SPEC_billing_templates.md](modules/SPEC_billing_templates.md) | [fase1](modules/TASKS_billing_templates_fase1.md) |

@@ -10,12 +10,15 @@
     },
     "repositories": [
         {
-            "type": "composer",
-            "url": "https://packages.drupal.org/8"
+            "type": "path",
+            "url": "packages/arca-ws",
+            "options": {
+                "symlink": true
+            }
         },
         {
-            "type": "vcs",
-            "url": "https://github.com/franIdeasOrange/arca-ws-module.git"
+            "type": "composer",
+            "url": "https://packages.drupal.org/8"
         }
     ],
     "require": {
@@ -37,7 +40,7 @@
         "drupal/views_bulk_operations": "^4.4",
         "drush/drush": "^13.7",
         "endroid/qr-code": "^6",
-        "ideasorange/arca-ws": "^1.4"
+        "ideasorange/arca-ws": "1.5.0"
     },
     "conflict": {
         "drupal/drupal": "*"

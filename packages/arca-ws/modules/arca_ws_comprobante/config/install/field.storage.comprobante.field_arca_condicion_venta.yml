@@ -1,0 +1,21 @@
+uuid: 63cf1234-5e6a-7b8c-9d0e-1f2a3b4c5d6e
+langcode: en
+status: true
+dependencies:
+  module:
+    - arca_ws_comprobante
+id: comprobante.field_arca_condicion_venta
+field_name: field_arca_condicion_venta
+entity_type: comprobante
+type: string
+settings:
+  max_length: 128
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

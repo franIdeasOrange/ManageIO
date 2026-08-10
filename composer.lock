@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5b1cce5bf93e497e9cbd27cab4d49614",
+    "content-hash": "63def8fd6f86011d23d3c1debd1e1b34",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -3492,26 +3492,15 @@
         },
         {
             "name": "ideasorange/arca-ws",
-            "version": "1.4.0",
-            "source": {
-                "type": "git",
-                "url": "git@github.com:franIdeasOrange/arca-ws-module.git",
-                "reference": "5bf27c83ab68553a279ce3c393ec9854c2e68dda"
-            },
+            "version": "1.5.0",
             "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/franIdeasOrange/arca-ws-module/zipball/5bf27c83ab68553a279ce3c393ec9854c2e68dda",
-                "reference": "5bf27c83ab68553a279ce3c393ec9854c2e68dda",
-                "shasum": ""
+                "type": "path",
+                "url": "packages/arca-ws",
+                "reference": "c680e230e39bf6fa3100ca122d2446ebb747dcbe"
             },
             "require": {
                 "drupal/core": "^11",
-                "drupal/entity_print": "^2",
-                "endroid/qr-code": "^6",
                 "php": ">=8.3"
-            },
-            "suggest": {
-                "drupal/views_bulk_operations": "Vista de comprobantes con acciones masivas (config optional, fase 2)."
             },
             "type": "drupal-module",
             "extra": {
@@ -3523,16 +3512,14 @@
             "authors": [
                 {
                     "name": "ideasOrange",
-                    "homepage": "https://github.com/ideasorange"
+                    "homepage": "https://ideasorange.com"
                 }
             ],
-            "description": "Integración Drupal con servicios ARCA/AFIP (WSAA, padrón, WSFE) y comprobantes electrónicos.",
-            "homepage": "https://github.com/franIdeasOrange/arca-ws-module",
-            "support": {
-                "source": "https://github.com/franIdeasOrange/arca-ws-module/tree/1.4.0",
-                "issues": "https://github.com/franIdeasOrange/arca-ws-module/issues"
-            },
-            "time": "2026-05-16T17:58:36+00:00"
+            "description": "Integración Drupal con servicios ARCA/AFIP (WSAA, padrón, WSFE), comprobantes electrónicos y plantillas de facturación.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "laravel/prompts",
@@ -8022,5 +8009,5 @@
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {},
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.9.0"
 }

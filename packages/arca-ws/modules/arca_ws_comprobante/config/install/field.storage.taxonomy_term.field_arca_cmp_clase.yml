@@ -1,0 +1,27 @@
+uuid: 8a9b0c1d-2e3f-4a5b-8c9d-0e1f2a3b4c5d
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - taxonomy
+id: taxonomy_term.field_arca_cmp_clase
+field_name: field_arca_cmp_clase
+entity_type: taxonomy_term
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: amc
+      label: 'Clase A/M/C (Factura A y asociadas — receptor)'
+    -
+      value: bc
+      label: 'Clase B/C (Factura B/C y asociadas — receptor)'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

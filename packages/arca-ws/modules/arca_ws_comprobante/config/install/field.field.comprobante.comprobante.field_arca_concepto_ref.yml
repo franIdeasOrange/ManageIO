@@ -1,0 +1,31 @@
+uuid: d0f1b2c3-4e56-6789-3456-890123456789
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.comprobante.field_arca_concepto_ref
+    - arca_ws_comprobante.type.comprobante
+    - taxonomy.vocabulary.arca_concepto
+  module:
+    - taxonomy
+id: comprobante.comprobante.field_arca_concepto_ref
+field_name: field_arca_concepto_ref
+entity_type: comprobante
+bundle: comprobante
+label: 'Concepto AFIP (taxonomía)'
+description: 'Preferible al número suelto: término con ID AFIP 1, 2 o 3. Si está vacío se usa el campo numérico Concepto.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: default:taxonomy_term
+  handler_settings:
+    target_bundles:
+      arca_concepto: arca_concepto
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

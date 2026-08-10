@@ -916,7 +916,18 @@ display:
           replica: false
           query_tags: {  }
       relationships: {  }
-      header: {  }
+      header:
+        area_from_template:
+          id: area_from_template
+          table: views
+          field: area_text_custom
+          relationship: none
+          group_type: group
+          admin_label: 'Nuevo desde plantilla'
+          plugin_id: text_custom
+          empty: false
+          content: '<p><a class="button button--primary" href="/admin/content/comprobante/desde-plantilla">Nuevo comprobante desde plantilla</a> <a class="button" href="/admin/content/factura-template">Administrar plantillas</a></p>'
+          tokenize: false
       footer: {  }
       display_extenders: {  }
     cache_metadata:

@@ -1,0 +1,23 @@
+arca_ws_template.comprobante_from_template:
+  path: '/admin/content/comprobante/desde-plantilla'
+  defaults:
+    _form: '\Drupal\arca_ws_template\Form\ComprobanteFromTemplateForm'
+    _title: 'Nuevo comprobante desde plantilla'
+  requirements:
+    _entity_create_any_access: 'comprobante'
+  options:
+    _admin_route: TRUE
+
+entity.factura_template.generate_comprobante:
+  path: '/admin/content/factura-template/{factura_template}/generar-comprobante'
+  defaults:
+    _form: '\Drupal\arca_ws_template\Form\ComprobanteFromTemplateForm'
+    _title: 'Generar comprobante desde plantilla'
+  requirements:
+    _entity_access: 'factura_template.view'
+    _entity_create_any_access: 'comprobante'
+  options:
+    _admin_route: TRUE
+    parameters:
+      factura_template:
+        type: entity:factura_template
