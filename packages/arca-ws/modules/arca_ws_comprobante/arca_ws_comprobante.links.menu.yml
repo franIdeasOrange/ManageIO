@@ -1,0 +1,13 @@
+entity.comprobante_type.collection:
+  title: 'Comprobante types'
+  description: 'Manage fields and settings for comprobante bundles.'
+  parent: system.admin_structure
+  route_name: entity.comprobante_type.collection
+  weight: 12
+
+entity.comprobante.collection:
+  title: 'Comprobantes'
+  description: 'List and manage comprobante entities.'
+  parent: system.admin_content
+  route_name: entity.comprobante.collection
+  weight: 25

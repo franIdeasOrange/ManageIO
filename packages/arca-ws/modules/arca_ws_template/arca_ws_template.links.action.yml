@@ -1,0 +1,12 @@
+entity.factura_template.add_form:
+  route_name: entity.factura_template.add_page
+  title: 'Agregar plantilla'
+  appears_on:
+    - entity.factura_template.collection
+
+arca_ws_template.comprobante_from_template:
+  route_name: arca_ws_template.comprobante_from_template
+  title: 'Nuevo comprobante desde plantilla'
+  appears_on:
+    - entity.factura_template.collection
+    - view.comprobantes.page_1

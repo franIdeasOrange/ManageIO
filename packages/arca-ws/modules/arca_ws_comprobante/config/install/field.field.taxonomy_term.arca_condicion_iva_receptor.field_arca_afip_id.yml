@@ -1,0 +1,25 @@
+uuid: b3c4d5e6-f7a8-9012-bcde-f34567890123
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_arca_afip_id
+    - taxonomy.vocabulary.arca_condicion_iva_receptor
+  module:
+    - taxonomy
+id: taxonomy_term.arca_condicion_iva_receptor.field_arca_afip_id
+field_name: field_arca_afip_id
+entity_type: taxonomy_term
+bundle: arca_condicion_iva_receptor
+label: 'ID AFIP (CondicionIVAReceptorId)'
+description: 'Código numérico enviado en FECAEDetRequest. Lista oficial: método WSFE FEParamGetCondicionIvaReceptor.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

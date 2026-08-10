@@ -1,0 +1,6 @@
+name: 'ARCA Web Services'
+type: module
+description: 'Integración con servicios ARCA/AFIP (WSAA y web services de negocio) para ideasOrange.'
+package: 'ideasOrange'
+core_version_requirement: ^11
+configure: arca_ws.settings

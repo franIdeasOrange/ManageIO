@@ -1,0 +1,26 @@
+<?php
+
+/**
+ * @file
+ * Integración ARCA/AFIP (WSAA + servicios de negocio).
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Implements hook_help().
+ */
+function arca_ws_help($route_name, RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    case 'help.page.arca_ws':
+      $output = '';
+      $output .= '<h3>' . t('About') . '</h3>';
+      $output .= '<p>' . t('Este módulo conecta el sitio con ARCA (ex AFIP): autenticación WSAA y consumo de web services de negocio.') . '</p>';
+      return $output;
+
+    default:
+      return NULL;
+  }
+}

@@ -1,0 +1,9 @@
+uuid: b2d3f4a5-6c7e-8901-bcde-f12345678901
+langcode: es
+status: true
+dependencies: {  }
+name: 'Rubro de servicio'
+vid: arca_servicio_rubro
+description: 'Clasificación interna del servicio facturado (no se envía a AFIP). Opcional.'
+weight: 0
+new_revision: false

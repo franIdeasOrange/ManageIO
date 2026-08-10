@@ -1,0 +1,12 @@
+# Acciones locales sobre el listado de servicios ARCA.
+entity.arca_service.add_form:
+  route_name: entity.arca_service.add_form
+  title: 'Agregar servicio'
+  appears_on:
+    - entity.arca_service.collection
+
+entity.arca_emitter.add_form:
+  route_name: entity.arca_emitter.add_form
+  title: 'Agregar emisor fiscal'
+  appears_on:
+    - entity.arca_emitter.collection

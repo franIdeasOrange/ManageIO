@@ -1,0 +1,31 @@
+uuid: 38372ecc-a0d6-4196-b022-665a3dca8556
+langcode: es
+status: true
+dependencies:
+  config:
+    - arca_ws_comprobante.type.comprobante_no_fiscal
+    - field.storage.comprobante.field_arca_concepto
+    - taxonomy.vocabulary.arca_concepto
+  module:
+    - taxonomy
+id: comprobante.comprobante_no_fiscal.field_arca_concepto
+field_name: field_arca_concepto
+entity_type: comprobante
+bundle: comprobante_no_fiscal
+label: 'Concepto AFIP'
+description: 'Productos (1), servicios (2) o productos y servicios (3). Para 2 o 3 completá el período de servicio si aplica.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      arca_concepto: arca_concepto
+    sort:
+      field: field_arca_afip_id
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -1,0 +1,71 @@
+<?php
+
+/**
+ * @file
+ * Hooks for ARCA WS factura templates.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Url;
+
+/**
+ * Implements hook_theme().
+ */
+function arca_ws_template_theme(): array {
+  return [
+    'factura_template' => [
+      'render element' => 'elements',
+      'template' => 'factura-template',
+    ],
+  ];
+}
+
+/**
+ * Implements hook_entity_operation().
+ */
+function arca_ws_template_entity_operation(EntityInterface $entity): array {
+  $operations = [];
+  if ($entity->getEntityTypeId() === 'factura_template' && $entity->access('view')) {
+    $operations['generate_comprobante'] = [
+      'title' => t('Generar comprobante'),
+      'url' => Url::fromRoute('entity.factura_template.generate_comprobante', [
+        'factura_template' => $entity->id(),
+      ]),
+      'weight' => 15,
+    ];
+  }
+  return $operations;
+}
+
+/**
+ * Implements hook_form_BASE_FORM_ID_alter() for factura template forms.
+ */
+function arca_ws_template_form_factura_template_form_alter(array &$form, FormStateInterface $form_state, string $form_id): void {
+  $form['#validate'][] = 'arca_ws_template_factura_template_validate_fiscal';
+}
+
+/**
+ * Validates fiscal-only required fields on the template.
+ */
+function arca_ws_template_factura_template_validate_fiscal(array &$form, FormStateInterface $form_state): void {
+  $type_value = $form_state->getValue('field_comprobante_type');
+  $type_id = is_array($type_value) ? ($type_value[0]['target_id'] ?? NULL) : NULL;
+  if ($type_id !== 'comprobante') {
+    return;
+  }
+
+  $iva = $form_state->getValue('field_arca_iva_cond_receptor');
+  $iva_id = is_array($iva) ? ($iva[0]['target_id'] ?? NULL) : NULL;
+  if (!$iva_id) {
+    $form_state->setErrorByName('field_arca_iva_cond_receptor', t('La condición de IVA del receptor es obligatoria para comprobantes fiscales.'));
+  }
+
+  $cbte = $form_state->getValue('field_arca_cbte_tipo');
+  $cbte_id = is_array($cbte) ? ($cbte[0]['target_id'] ?? NULL) : NULL;
+  if (!$cbte_id) {
+    $form_state->setErrorByName('field_arca_cbte_tipo', t('El tipo de comprobante ARCA es obligatorio para comprobantes fiscales.'));
+  }
+}

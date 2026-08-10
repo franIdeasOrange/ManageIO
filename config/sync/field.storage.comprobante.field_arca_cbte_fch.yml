@@ -1,0 +1,20 @@
+uuid: be4c0794-6ea7-497f-8243-1665bec45cea
+langcode: en
+status: true
+dependencies:
+  module:
+    - arca_ws_comprobante
+    - datetime
+id: comprobante.field_arca_cbte_fch
+field_name: field_arca_cbte_fch
+entity_type: comprobante
+type: datetime
+settings:
+  datetime_type: date
+module: datetime
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

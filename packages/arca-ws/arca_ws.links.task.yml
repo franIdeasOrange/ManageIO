@@ -1,0 +1,17 @@
+arca_ws.settings_tab:
+  route_name: arca_ws.settings
+  title: 'General'
+  base_route: arca_ws.settings
+  weight: 0
+
+arca_ws.emitters_tab:
+  route_name: entity.arca_emitter.collection
+  title: 'Emisores'
+  base_route: arca_ws.settings
+  weight: 5
+
+arca_ws.services_tab:
+  route_name: entity.arca_service.collection
+  title: 'Servicios'
+  base_route: arca_ws.settings
+  weight: 10

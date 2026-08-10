@@ -1,0 +1,20 @@
+/**
+ * Minor admin polish for Gin.
+ */
+
+.gin--horizontal-toolbar .toolbar-oriented .toolbar-bar {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.gin--classic-toolbar .layout-region-node-main,
+.gin--vertical-toolbar .layout-region-node-main {
+  max-width: 1200px;
+}
+
+.gin--horizontal-toolbar .views-exposed-form {
+  background: #fff;
+  border: 1px solid var(--gin-color-border);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+

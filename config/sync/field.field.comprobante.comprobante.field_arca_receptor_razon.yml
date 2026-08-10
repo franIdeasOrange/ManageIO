@@ -1,0 +1,19 @@
+uuid: 74d02345-6f7a-8b9c-0d1e-2f3a4b5c6d7f
+langcode: es
+status: true
+dependencies:
+  config:
+    - arca_ws_comprobante.type.comprobante
+    - field.storage.comprobante.field_arca_receptor_razon
+id: comprobante.comprobante.field_arca_receptor_razon
+field_name: field_arca_receptor_razon
+entity_type: comprobante
+bundle: comprobante
+label: 'Apellido y nombre / Razón social del receptor'
+description: 'Texto del comprador tal como debe figurar en el PDF (AFIP). Si queda vacío se usa la etiqueta del comprobante solo como referencia interna.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,35 @@
+uuid: f6a7b8c9-d0e1-2345-f012-222222222223
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.arca_moneda.field_arca_mon_codigo
+    - taxonomy.vocabulary.arca_moneda
+  module:
+    - text
+id: taxonomy_term.arca_moneda.default
+targetEntityType: taxonomy_term
+bundle: arca_moneda
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_arca_mon_codigo:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  langcode: true
+  search_api_excerpt: true

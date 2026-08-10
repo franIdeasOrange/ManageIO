@@ -1,0 +1,20 @@
+uuid: 8382f8bf-7b01-404a-a222-a6e9e984eace
+langcode: en
+status: true
+dependencies:
+  module:
+    - arca_ws_comprobante
+id: comprobante.field_arca_mon_cotiz
+field_name: field_arca_mon_cotiz
+entity_type: comprobante
+type: decimal
+settings:
+  precision: 18
+  scale: 6
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

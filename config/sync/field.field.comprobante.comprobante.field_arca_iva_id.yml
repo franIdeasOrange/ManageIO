@@ -1,0 +1,29 @@
+uuid: 9c0d1e2f-3041-5678-9012-cdef01234567
+langcode: es
+status: true
+dependencies:
+  config:
+    - arca_ws_comprobante.type.comprobante
+    - field.storage.comprobante.field_arca_iva_id
+    - taxonomy.vocabulary.arca_iva_alicuota
+id: comprobante.comprobante.field_arca_iva_id
+field_name: field_arca_iva_id
+entity_type: comprobante
+bundle: comprobante
+label: 'Alícuota IVA (AlicIva.Id)'
+description: 'Código de alícuota IVA en el detalle WSFE (Id dentro de AlicIva).'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      arca_iva_alicuota: arca_iva_alicuota
+    sort:
+      field: field_arca_afip_id
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

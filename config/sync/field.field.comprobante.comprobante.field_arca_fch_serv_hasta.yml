@@ -1,0 +1,21 @@
+uuid: c9e0a1b2-3d45-5678-2345-789012345678
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.comprobante.field_arca_fch_serv_hasta
+    - arca_ws_comprobante.type.comprobante
+  module:
+    - datetime
+id: comprobante.comprobante.field_arca_fch_serv_hasta
+field_name: field_arca_fch_serv_hasta
+entity_type: comprobante
+bundle: comprobante
+label: 'Fin período de servicio (FchServHasta)'
+description: 'Obligatorio si Concepto es 2 o 3. Fecha hasta del período facturado; WSFE AAAAMMDD.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

@@ -1,0 +1,5 @@
+_core:
+  default_config_hash: tbNwnFc5UohUFJfozu_INgYiQO14WotNCrLnkOy2CAg
+environment: production
+wsaa_endpoint_homologacion: 'https://wsaahomo.afip.gov.ar/ws/services/LoginCms'
+wsaa_endpoint_production: 'https://wsaa.afip.gov.ar/ws/services/LoginCms'

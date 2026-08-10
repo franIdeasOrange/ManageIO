@@ -1,0 +1,14 @@
+uuid: 4f63af6d-f0e0-48a3-93a3-158152a9f831
+langcode: es
+status: true
+dependencies:
+  module:
+    - entity_print
+_core:
+  default_config_hash: '-1tKqx12tWtYmD0zG5XJIem7pCyfpZ3zyS9BNWbjlFk'
+id: entity_print_pdf_download_action
+label: 'Descargar PDF'
+type: node
+plugin: entity_print_download_action
+configuration:
+  export_type: pdf

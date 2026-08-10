@@ -1,0 +1,381 @@
+/**
+ * Comprobante PDF — compacto para 1 página A4 (Entity Print / Dompdf).
+ */
+.afip-pdf {
+  font-family: DejaVu Sans, Helvetica, Arial, sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.25;
+  color: #1a1a1a;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.afip-pdf *,
+.afip-pdf *::before,
+.afip-pdf *::after {
+  box-sizing: border-box;
+}
+
+/* Layout en <table>: Dompdf no soporta bien display:table anidado en celdas */
+.afip-pdf__layout {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-bottom: 0.3rem;
+}
+
+.afip-pdf__layout--main .afip-pdf__block {
+  margin-bottom: 0;
+}
+
+.afip-pdf__layout-cell {
+  width: 49%;
+  vertical-align: top;
+}
+
+.afip-pdf__layout-gutter {
+  width: 0.35rem;
+  padding: 0;
+}
+
+.afip-pdf__layout-cell--totals {
+  text-align: right;
+}
+
+.afip-pdf__layout-cell--iva .afip-pdf__iva {
+  width: 100%;
+  margin: 0;
+}
+
+.afip-pdf__iva-placeholder {
+  min-height: 1px;
+}
+
+.afip-pdf__ribbon {
+  display: inline-block;
+  background: #2c5282;
+  color: #fff;
+  font-size: 7pt;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  padding: 0.15rem 0.5rem;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+}
+
+.afip-pdf__masthead {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border: 1px solid #2c5282;
+  margin-bottom: 0.35rem;
+}
+
+.afip-pdf__masthead-main {
+  vertical-align: middle;
+  padding: 0.35rem 0.55rem;
+  border-right: 1px solid #2c5282;
+}
+
+.afip-pdf__letter-block {
+  width: 2.6rem;
+  vertical-align: middle;
+  text-align: center;
+  background: #edf2f7;
+  border-right: 1px solid #2c5282;
+}
+
+.afip-pdf__letter {
+  font-size: 22pt;
+  font-weight: bold;
+  color: #2c5282;
+  line-height: 1;
+}
+
+.afip-pdf__masthead-meta {
+  vertical-align: top;
+  width: 32%;
+  max-width: 9.2rem;
+  padding: 0.25rem 0.35rem 0.3rem 0.45rem;
+  background: #f8fafc;
+  font-size: 7.5pt;
+  line-height: 1.2;
+}
+
+.afip-pdf__masthead-meta-date {
+  text-align: right;
+  width: 100%;
+  margin-bottom: 0.2rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid #cbd5e0;
+  font-size: 8pt;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.afip-pdf__masthead-meta-date .afip-pdf__k {
+  font-weight: bold;
+  color: #2d3748;
+}
+
+.afip-pdf__masthead-meta-rest {
+  text-align: left;
+}
+
+.afip-pdf__meta-row {
+  margin-bottom: 0.08rem;
+  white-space: nowrap;
+}
+
+.afip-pdf__meta-row .afip-pdf__k {
+  font-size: 7pt;
+  color: #4a5568;
+}
+
+.afip-pdf__emitter-name {
+  font-size: 9.5pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 0.05rem;
+}
+
+.afip-pdf__tipo-nombre {
+  font-size: 11pt;
+  font-weight: bold;
+  margin: 0.1rem 0;
+  line-height: 1.15;
+}
+
+.afip-pdf__block {
+  padding: 0.3rem 0.4rem;
+  border: 1px solid #cbd5e0;
+  background: #fafafa;
+}
+
+.afip-pdf__subhead {
+  font-weight: bold;
+  font-size: 8pt;
+  margin-bottom: 0.25rem;
+  color: #2d3748;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.1rem;
+}
+
+.afip-pdf__subhead--inline {
+  margin-top: 0;
+}
+
+.afip-pdf__row {
+  margin-bottom: 0.12rem;
+}
+
+.afip-pdf__row--2col span {
+  display: inline-block;
+  width: 49%;
+  vertical-align: top;
+}
+
+.afip-pdf__row--cuit .afip-pdf__cuit-value {
+  white-space: nowrap;
+}
+
+.afip-pdf__row--period span {
+  margin-right: 0.5rem;
+}
+
+.afip-pdf__receptor-grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.afip-pdf__receptor-grid-cell {
+  vertical-align: top;
+  padding: 0;
+}
+
+.afip-pdf__receptor-grid-gap {
+  padding-left: 0.35rem;
+}
+
+.afip-pdf__k {
+  font-weight: bold;
+  color: #2d3748;
+}
+
+.afip-pdf__lines {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.25rem 0;
+  font-size: 7.5pt;
+}
+
+.afip-pdf__lines th,
+.afip-pdf__lines td {
+  border: 1px solid #a0aec0;
+  padding: 0.22rem 0.3rem;
+  vertical-align: top;
+}
+
+.afip-pdf__lines th {
+  background: #e2e8f0;
+  font-weight: bold;
+  text-align: left;
+}
+
+.afip-pdf__lines .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.afip-pdf__lines .col-desc {
+  width: 36%;
+}
+
+/* Descripciones largas: ahorra altura vs. una sola línea muy ancha */
+.afip-pdf__lines .col-desc--wrap {
+  font-size: 7.25pt;
+  line-height: 1.2;
+  padding: 0.18rem 0.28rem;
+  word-wrap: break-word;
+}
+
+.afip-pdf__lines .col-qty {
+  width: 7%;
+}
+
+.afip-pdf__lines .col-um {
+  width: 9%;
+}
+
+.afip-pdf__lines .col-pu,
+.afip-pdf__lines .col-bon,
+.afip-pdf__lines .col-impb,
+.afip-pdf__lines .col-sub {
+  width: 12%;
+}
+
+.afip-pdf__iva {
+  border-collapse: collapse;
+  font-size: 7.5pt;
+}
+
+.afip-pdf__iva th,
+.afip-pdf__iva td {
+  border: 1px solid #a0aec0;
+  padding: 0.2rem 0.3rem;
+}
+
+.afip-pdf__iva th {
+  background: #edf2f7;
+}
+
+.afip-pdf__iva .num {
+  text-align: right;
+}
+
+.afip-pdf__iva-note {
+  font-size: 7pt;
+  line-height: 1.25;
+  color: #4a5568;
+  padding: 0.2rem 0.25rem;
+  border: 1px dashed #cbd5e0;
+  background: #fafafa;
+}
+
+.afip-pdf__totals {
+  margin-top: 0;
+  text-align: right;
+}
+
+.afip-pdf__totals-inner {
+  width: 85%;
+  margin-left: auto;
+  border: 1px solid #2c5282;
+  background: #f7fafc;
+  border-collapse: collapse;
+}
+
+.afip-pdf__totals-inner tr:first-child td {
+  padding-top: 0.28rem;
+}
+
+.afip-pdf__totals-inner tr:last-child td {
+  padding-bottom: 0.28rem;
+}
+
+.afip-pdf__totals-inner td {
+  padding: 0.12rem 0.45rem;
+  font-size: 8pt;
+  vertical-align: top;
+}
+
+.afip-pdf__totals-inner td:first-child {
+  text-align: left;
+}
+
+.afip-pdf__totals-inner td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.afip-pdf__total-line--grand td {
+  padding-top: 0.25rem;
+  border-top: 2px solid #2c5282;
+  font-weight: bold;
+  font-size: 9.5pt;
+}
+
+.afip-pdf__footer-grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-top: 0.35rem;
+}
+
+.afip-pdf__cae-block {
+  vertical-align: middle;
+  width: 72%;
+  padding-right: 0.4rem;
+  font-size: 8pt;
+}
+
+.afip-pdf__cae-block > div {
+  margin-bottom: 0.12rem;
+}
+
+.afip-pdf__mon {
+  margin-top: 0.15rem;
+  font-size: 7.5pt;
+  color: #4a5568;
+}
+
+.afip-pdf__qr {
+  vertical-align: middle;
+  text-align: right;
+  width: 28%;
+}
+
+.afip-pdf__qr img {
+  display: inline-block;
+}
+
+.afip-pdf__legal {
+  margin-top: 0.4rem;
+  text-align: center;
+  font-weight: bold;
+  font-size: 8pt;
+  line-height: 1.2;
+}
+
+.afip-pdf__legal-small {
+  font-weight: normal;
+  font-size: 6.5pt;
+  color: #718096;
+  margin-top: 0.1rem;
+}
+
+.afip-pdf .num {
+  font-variant-numeric: tabular-nums;
+}

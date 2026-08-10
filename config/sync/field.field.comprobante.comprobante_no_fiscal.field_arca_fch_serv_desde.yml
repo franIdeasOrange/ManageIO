@@ -1,0 +1,21 @@
+uuid: e2f3a4b5-c6d7-8901-ef23-4567890abcde
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.comprobante.field_arca_fch_serv_desde
+    - arca_ws_comprobante.type.comprobante_no_fiscal
+  module:
+    - datetime
+id: comprobante.comprobante_no_fiscal.field_arca_fch_serv_desde
+field_name: field_arca_fch_serv_desde
+entity_type: comprobante
+bundle: comprobante_no_fiscal
+label: 'Inicio período de servicio (FchServDesde)'
+description: 'Obligatorio si Concepto es 2 o 3. Fecha desde del período facturado.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

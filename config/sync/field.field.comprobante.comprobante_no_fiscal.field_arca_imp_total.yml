@@ -1,0 +1,23 @@
+uuid: 8e92df36-20d7-42e0-a7b4-015afa9c5943
+langcode: en
+status: true
+dependencies:
+  config:
+    - arca_ws_comprobante.type.comprobante_no_fiscal
+    - field.storage.comprobante.field_arca_imp_total
+id: comprobante.comprobante_no_fiscal.field_arca_imp_total
+field_name: field_arca_imp_total
+entity_type: comprobante
+bundle: comprobante_no_fiscal
+label: 'Importe total (ImpTotal)'
+description: 'Importe total del comprobante.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

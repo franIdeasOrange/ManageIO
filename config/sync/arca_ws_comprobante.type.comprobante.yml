@@ -1,0 +1,7 @@
+uuid: a12614f1-4595-4f40-95a0-5df12d980367
+langcode: es
+status: true
+dependencies: {  }
+id: comprobante
+label: Comprobante
+description: ''

@@ -1,0 +1,9 @@
+keep_admin_menu: 1
+settings:
+  -
+    menu: account
+    role:
+      - gestion_de_comprobantes
+    excluded_role: {  }
+    icons: {  }
+    admin_menu: use_global

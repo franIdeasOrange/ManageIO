@@ -1,0 +1,11 @@
+uuid: a4e5f6a7-b8c9-0123-def0-abcdef012345
+langcode: es
+status: true
+dependencies:
+  module:
+    - arca_ws_comprobante
+id: comprobante.pdf
+label: PDF
+description: null
+targetEntityType: comprobante
+cache: true

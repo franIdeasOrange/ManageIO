@@ -1,0 +1,4 @@
+comprobante_pdf:
+  css:
+    theme:
+      css/comprobante-pdf.css: {}

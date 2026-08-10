@@ -1,0 +1,6 @@
+administer factura templates:
+  title: 'Administrar plantillas de factura'
+  restrict access: true
+
+access factura template overview:
+  title: 'Ver listado de plantillas de factura'

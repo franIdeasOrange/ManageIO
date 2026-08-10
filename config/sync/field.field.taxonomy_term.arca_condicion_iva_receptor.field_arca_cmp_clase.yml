@@ -1,0 +1,21 @@
+uuid: 9b0c1d2e-3f4a-5b6c-9d0e-1f2a3b4c5d6e
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_arca_cmp_clase
+    - taxonomy.vocabulary.arca_condicion_iva_receptor
+  module:
+    - taxonomy
+id: taxonomy_term.arca_condicion_iva_receptor.field_arca_cmp_clase
+field_name: field_arca_cmp_clase
+entity_type: taxonomy_term
+bundle: arca_condicion_iva_receptor
+label: 'Clase de comprobante AFIP (Cmp_Clase)'
+description: 'Debe coincidir con el CbteTipo del comprobante (p. ej. Factura B/C → B/C). Ver FEParamGetCondicionIvaReceptor.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

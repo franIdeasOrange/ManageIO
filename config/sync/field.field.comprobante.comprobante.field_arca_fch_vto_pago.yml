@@ -1,0 +1,21 @@
+uuid: a9d0e1f2-3b4c-5678-9abc-def012345678
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.comprobante.field_arca_fch_vto_pago
+    - arca_ws_comprobante.type.comprobante
+  module:
+    - datetime
+id: comprobante.comprobante.field_arca_fch_vto_pago
+field_name: field_arca_fch_vto_pago
+entity_type: comprobante
+bundle: comprobante
+label: 'Vencimiento del pago (FchVtoPago)'
+description: 'Obligatorio con concepto servicios o mixto (2 o 3) cuando informás período FchServ*. WSFE AAAAMMDD (error 10035).'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

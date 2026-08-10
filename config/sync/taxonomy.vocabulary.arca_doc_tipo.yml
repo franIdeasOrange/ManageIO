@@ -1,0 +1,9 @@
+uuid: 0f4f4207-a946-48b7-b193-678bded18792
+langcode: es
+status: true
+dependencies: {  }
+name: 'ARCA — Tipo de documento receptor (DocTipo)'
+vid: arca_doc_tipo
+description: 'Códigos AFIP DocTipo del receptor (FEParamGetTiposDoc). El ID AFIP va en field_arca_afip_id de cada término.'
+weight: 0
+new_revision: false

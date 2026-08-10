@@ -1,0 +1,29 @@
+uuid: 9ea2afcd-b6f8-43d4-931e-6c529260b5e5
+langcode: es
+status: true
+dependencies:
+  config:
+    - arca_ws_comprobante.type.comprobante_no_fiscal
+    - field.storage.comprobante.field_arca_mon_id
+    - taxonomy.vocabulary.arca_moneda
+id: comprobante.comprobante_no_fiscal.field_arca_mon_id
+field_name: field_arca_mon_id
+entity_type: comprobante
+bundle: comprobante_no_fiscal
+label: 'Moneda (MonId)'
+description: 'Código de moneda (p. ej. PES); se toma del término.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      arca_moneda: arca_moneda
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

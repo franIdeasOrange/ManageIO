@@ -1,0 +1,15 @@
+name: 'ARCA WS Plantillas de factura'
+type: module
+description: 'Plantillas reutilizables por cliente para precargar comprobantes fiscales y no fiscales.'
+package: 'ideasOrange'
+core_version_requirement: ^11
+dependencies:
+  - arca_ws:arca_ws
+  - arca_ws_comprobante:arca_ws_comprobante
+  - drupal:user
+  - drupal:field
+  - drupal:field_ui
+  - drupal:options
+  - drupal:taxonomy
+  - drupal:text
+  - drupal:datetime

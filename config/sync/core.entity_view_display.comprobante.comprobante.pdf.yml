@@ -1,0 +1,323 @@
+uuid: c5f6a7b8-c9d0-1234-ef01-234567890bcd
+langcode: es
+status: true
+dependencies:
+  config:
+    - arca_ws_comprobante.type.comprobante
+    - core.entity_view_mode.comprobante.pdf
+    - field.field.comprobante.comprobante.field_arca_cae
+    - field.field.comprobante.comprobante.field_arca_cae_vto
+    - field.field.comprobante.comprobante.field_arca_cbte_fch
+    - field.field.comprobante.comprobante.field_arca_cbte_nro
+    - field.field.comprobante.comprobante.field_arca_cbte_tipo
+    - field.field.comprobante.comprobante.field_arca_concepto
+    - field.field.comprobante.comprobante.field_arca_condicion_venta
+    - field.field.comprobante.comprobante.field_arca_detalle
+    - field.field.comprobante.comprobante.field_arca_doc_nro
+    - field.field.comprobante.comprobante.field_arca_doc_tipo
+    - field.field.comprobante.comprobante.field_arca_emitter
+    - field.field.comprobante.comprobante.field_arca_fch_serv_desde
+    - field.field.comprobante.comprobante.field_arca_fch_serv_hasta
+    - field.field.comprobante.comprobante.field_arca_fch_vto_pago
+    - field.field.comprobante.comprobante.field_arca_imp_iva
+    - field.field.comprobante.comprobante.field_arca_imp_neto
+    - field.field.comprobante.comprobante.field_arca_imp_op_ex
+    - field.field.comprobante.comprobante.field_arca_imp_tot_conc
+    - field.field.comprobante.comprobante.field_arca_imp_total
+    - field.field.comprobante.comprobante.field_arca_imp_trib
+    - field.field.comprobante.comprobante.field_arca_iva_base_imp
+    - field.field.comprobante.comprobante.field_arca_iva_cond_receptor
+    - field.field.comprobante.comprobante.field_arca_iva_id
+    - field.field.comprobante.comprobante.field_arca_iva_importe
+    - field.field.comprobante.comprobante.field_arca_mon_cotiz
+    - field.field.comprobante.comprobante.field_arca_mon_id
+    - field.field.comprobante.comprobante.field_arca_observaciones
+    - field.field.comprobante.comprobante.field_arca_pto_vta
+    - field.field.comprobante.comprobante.field_arca_receptor_domicilio
+    - field.field.comprobante.comprobante.field_arca_receptor_razon
+    - field.field.comprobante.comprobante.field_arca_resultado
+    - field.field.comprobante.comprobante.field_arca_servicio_rubro
+  module:
+    - datetime
+    - text
+id: comprobante.comprobante.pdf
+targetEntityType: comprobante
+bundle: comprobante
+mode: pdf
+content:
+  field_arca_cae:
+    type: string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 43
+    region: content
+  field_arca_cae_vto:
+    type: string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 44
+    region: content
+  field_arca_cbte_fch:
+    type: datetime_default
+    label: above
+    settings:
+      format_type: short
+    third_party_settings: {  }
+    weight: 24
+    region: content
+  field_arca_cbte_nro:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 23
+    region: content
+  field_arca_cbte_tipo:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 22
+    region: content
+  field_arca_concepto:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 24
+    region: content
+  field_arca_detalle:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 31
+    region: content
+  field_arca_doc_nro:
+    type: string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 30
+    region: content
+  field_arca_doc_tipo:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 29
+    region: content
+  field_arca_emitter:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  field_arca_fch_serv_desde:
+    type: datetime_default
+    label: above
+    settings:
+      format_type: short
+    third_party_settings: {  }
+    weight: 26
+    region: content
+  field_arca_fch_serv_hasta:
+    type: datetime_default
+    label: above
+    settings:
+      format_type: short
+    third_party_settings: {  }
+    weight: 27
+    region: content
+  field_arca_fch_vto_pago:
+    type: datetime_default
+    label: above
+    settings:
+      format_type: short
+    third_party_settings: {  }
+    weight: 28
+    region: content
+  field_arca_imp_iva:
+    type: number_decimal
+    label: above
+    settings:
+      thousand_separator: ''
+      decimal_separator: ','
+      scale: 4
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 34
+    region: content
+  field_arca_imp_neto:
+    type: number_decimal
+    label: above
+    settings:
+      thousand_separator: ''
+      decimal_separator: ','
+      scale: 4
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 33
+    region: content
+  field_arca_imp_op_ex:
+    type: number_decimal
+    label: above
+    settings:
+      thousand_separator: ''
+      decimal_separator: ','
+      scale: 4
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 36
+    region: content
+  field_arca_imp_tot_conc:
+    type: number_decimal
+    label: above
+    settings:
+      thousand_separator: ''
+      decimal_separator: ','
+      scale: 4
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 35
+    region: content
+  field_arca_imp_total:
+    type: number_decimal
+    label: above
+    settings:
+      thousand_separator: ''
+      decimal_separator: ','
+      scale: 4
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 32
+    region: content
+  field_arca_imp_trib:
+    type: number_decimal
+    label: above
+    settings:
+      thousand_separator: ''
+      decimal_separator: ','
+      scale: 4
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 37
+    region: content
+  field_arca_iva_base_imp:
+    type: number_decimal
+    label: above
+    settings:
+      thousand_separator: ''
+      decimal_separator: ','
+      scale: 4
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 41
+    region: content
+  field_arca_iva_cond_receptor:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 31
+    region: content
+  field_arca_iva_id:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 40
+    region: content
+  field_arca_iva_importe:
+    type: number_decimal
+    label: above
+    settings:
+      thousand_separator: ''
+      decimal_separator: ','
+      scale: 4
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 42
+    region: content
+  field_arca_mon_cotiz:
+    type: number_decimal
+    label: above
+    settings:
+      thousand_separator: ''
+      decimal_separator: ','
+      scale: 6
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 39
+    region: content
+  field_arca_mon_id:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 38
+    region: content
+  field_arca_observaciones:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 46
+    region: content
+  field_arca_pto_vta:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 21
+    region: content
+  field_arca_resultado:
+    type: string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 45
+    region: content
+  field_arca_servicio_rubro:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 29
+    region: content
+  label:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: -10
+    region: content
+hidden:
+  bundle: true
+  changed: true
+  created: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_arca_condicion_venta: true
+  field_arca_receptor_domicilio: true
+  field_arca_receptor_razon: true
+  langcode: true
+  status: true
+  uid: true

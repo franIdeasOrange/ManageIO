@@ -1,0 +1,16 @@
+name: 'ARCA WS Comprobante'
+type: module
+description: 'Entidad de contenido comprobante (fieldable) y tipos de comprobante para ARCA WS.'
+package: 'ideasOrange'
+core_version_requirement: ^11
+dependencies:
+  - arca_ws:arca_ws
+  - drupal:entity_print
+  - drupal:views
+  - drupal:user
+  - drupal:field
+  - drupal:field_ui
+  - drupal:datetime
+  - drupal:text
+  - drupal:taxonomy
+  - drupal:options

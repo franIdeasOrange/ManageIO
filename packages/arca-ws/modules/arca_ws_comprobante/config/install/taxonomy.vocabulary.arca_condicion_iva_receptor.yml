@@ -1,0 +1,8 @@
+uuid: f7e8d9c0-b1a2-4e3f-8d5c-9a8b7e6d5c4b
+langcode: en
+status: true
+dependencies: {  }
+name: 'ARCA — Condición IVA receptor'
+vid: arca_condicion_iva_receptor
+description: 'Condición frente al IVA del receptor (RG 5.616 / WSFE CondicionIVAReceptorId). Sincronizar con FEParamGetCondicionIvaReceptor si AFIP agrega valores.'
+weight: 0

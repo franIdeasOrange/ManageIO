@@ -1,0 +1,21 @@
+uuid: 41ad9012-3c4e-5f6a-7b8c-9d0e1f2a3b4c
+langcode: en
+status: true
+dependencies:
+  module:
+    - arca_ws_comprobante
+id: comprobante.field_arca_receptor_razon
+field_name: field_arca_receptor_razon
+entity_type: comprobante
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,9 @@
+uuid: 28a5d6d3-7f50-4334-8889-1b58bb446074
+langcode: es
+status: true
+dependencies: {  }
+name: 'ARCA — Tipo de comprobante (CbteTipo)'
+vid: arca_cbte_tipo
+description: 'Códigos WSFE CbteTipo (p. ej. 6 Factura B, 11 Factura C). El ID AFIP va en field_arca_afip_id de cada término.'
+weight: 0
+new_revision: false

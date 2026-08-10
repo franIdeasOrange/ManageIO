@@ -1,0 +1,9 @@
+uuid: 62f4450b-765b-4958-9389-7c04d31cd70f
+langcode: es
+status: true
+dependencies: {  }
+name: 'ARCA — Moneda (MonId WSFE)'
+vid: arca_moneda
+description: 'Código de tres letras enviado en MonId (p. ej. PES). Se guarda en field_arca_mon_codigo del término.'
+weight: 0
+new_revision: false

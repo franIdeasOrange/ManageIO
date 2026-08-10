@@ -1,0 +1,86 @@
+uuid: c3d4e5f6-a7b8-9012-cdef-123456789012
+langcode: es
+status: true
+dependencies:
+  config:
+    - arca_ws_comprobante.type.comprobante_no_fiscal
+    - core.entity_form_mode.comprobante.monthly_copy
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_cbte_fch
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_detalle
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_fch_serv_desde
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_fch_serv_hasta
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_fch_vto_pago
+    - field.field.comprobante.comprobante_no_fiscal.field_arca_imp_total
+  module:
+    - datetime
+    - text
+id: comprobante.comprobante_no_fiscal.monthly_copy
+targetEntityType: comprobante
+bundle: comprobante_no_fiscal
+mode: monthly_copy
+content:
+  label:
+    type: string_textfield
+    weight: -20
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_arca_cbte_fch:
+    type: datetime_default
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_arca_fch_serv_desde:
+    type: datetime_default
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_arca_fch_serv_hasta:
+    type: datetime_default
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_arca_fch_vto_pago:
+    type: datetime_default
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_arca_imp_total:
+    type: number
+    weight: 4
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_arca_detalle:
+    type: string_textarea
+    weight: 5
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  bundle: true
+  changed: true
+  created: true
+  field_arca_cbte_nro: true
+  field_arca_concepto: true
+  field_arca_condicion_venta: true
+  field_arca_doc_nro: true
+  field_arca_doc_tipo: true
+  field_arca_emitter: true
+  field_arca_imp_neto: true
+  field_arca_mon_cotiz: true
+  field_arca_mon_id: true
+  field_arca_receptor_domicilio: true
+  field_arca_receptor_razon: true
+  langcode: true
+  status: true
+  uid: true

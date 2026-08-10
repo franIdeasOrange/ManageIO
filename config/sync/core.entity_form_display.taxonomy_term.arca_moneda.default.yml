@@ -1,0 +1,48 @@
+uuid: e5f6a7b8-c9d0-1234-ef01-111111111112
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.arca_moneda.field_arca_mon_codigo
+    - taxonomy.vocabulary.arca_moneda
+  module:
+    - text
+id: taxonomy_term.arca_moneda.default
+targetEntityType: taxonomy_term
+bundle: arca_moneda
+mode: default
+content:
+  description:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_arca_mon_codigo:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 8
+      placeholder: PES
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 3
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+hidden:
+  langcode: true
+  path: true

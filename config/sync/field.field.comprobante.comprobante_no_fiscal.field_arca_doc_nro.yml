@@ -1,0 +1,19 @@
+uuid: 651f8de2-1656-45a8-8c97-38310fba3460
+langcode: en
+status: true
+dependencies:
+  config:
+    - arca_ws_comprobante.type.comprobante_no_fiscal
+    - field.storage.comprobante.field_arca_doc_nro
+id: comprobante.comprobante_no_fiscal.field_arca_doc_nro
+field_name: field_arca_doc_nro
+entity_type: comprobante
+bundle: comprobante_no_fiscal
+label: 'Número de documento receptor (DocNro)'
+description: 'CUIT del comprador sin guiones u otro documento según DocTipo.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

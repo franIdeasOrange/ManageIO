@@ -1,0 +1,23 @@
+uuid: 9d7595b8-6454-444e-a5a0-9643b32f50ba
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.comprobante.field_arca_imp_neto
+    - arca_ws_comprobante.type.comprobante
+id: comprobante.comprobante.field_arca_imp_neto
+field_name: field_arca_imp_neto
+entity_type: comprobante
+bundle: comprobante
+label: 'Importe neto gravado (ImpNeto)'
+description: 'Base imponible neta (sin IVA).'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

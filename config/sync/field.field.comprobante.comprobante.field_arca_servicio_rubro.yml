@@ -1,0 +1,31 @@
+uuid: e1a2c3d4-5f67-7890-4567-901234567890
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.comprobante.field_arca_servicio_rubro
+    - arca_ws_comprobante.type.comprobante
+    - taxonomy.vocabulary.arca_servicio_rubro
+  module:
+    - taxonomy
+id: comprobante.comprobante.field_arca_servicio_rubro
+field_name: field_arca_servicio_rubro
+entity_type: comprobante
+bundle: comprobante
+label: 'Rubro de servicio'
+description: 'Clasificación interna; no se envía a WSFE.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      arca_servicio_rubro: arca_servicio_rubro
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

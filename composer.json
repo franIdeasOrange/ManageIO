@@ -10,6 +10,13 @@
     },
     "repositories": [
         {
+            "type": "path",
+            "url": "packages/arca-ws",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
             "type": "composer",
             "url": "https://packages.drupal.org/8"
         }
@@ -22,10 +29,18 @@
         "drupal/core-recipe-unpack": "^11.3",
         "drupal/core-recommended": "11.3.5",
         "drupal/devel": "^5.5",
+        "drupal/entity_print": "^2.18",
+        "drupal/gin": "^5.0",
+        "drupal/gin_login": "^2.1",
+        "drupal/gin_toolbar": "^3.0",
+        "drupal/gin_toolbar_custom_menu": "^1.0",
         "drupal/pathauto": "^1.14",
         "drupal/redirect": "^1.12",
         "drupal/token": "^1.17",
-        "drush/drush": "^13.7"
+        "drupal/views_bulk_operations": "^4.4",
+        "drush/drush": "^13.7",
+        "endroid/qr-code": "^6",
+        "ideasorange/arca-ws": "1.5.0"
     },
     "conflict": {
         "drupal/drupal": "*"

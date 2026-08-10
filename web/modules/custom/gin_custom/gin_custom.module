@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @file
+ * Gin admin UX tweaks for this project.
+ */
+
+use Drupal\Core\Routing\AdminContext;
+
+/**
+ * Implements hook_page_attachments_alter().
+ */
+function gin_custom_page_attachments_alter(array &$attachments): void {
+  /** @var \Drupal\Core\Routing\AdminContext $admin_context */
+  $admin_context = \Drupal::service('router.admin_context');
+  if (!$admin_context instanceof AdminContext || !$admin_context->isAdminRoute()) {
+    return;
+  }
+
+  $attachments['#attached']['library'][] = 'gin_custom/admin';
+}
+

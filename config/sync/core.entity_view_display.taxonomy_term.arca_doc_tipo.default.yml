@@ -1,0 +1,36 @@
+uuid: f6a7b8c9-d0e1-2345-f012-dddddddddddd
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.arca_doc_tipo.field_arca_afip_id
+    - taxonomy.vocabulary.arca_doc_tipo
+  module:
+    - text
+id: taxonomy_term.arca_doc_tipo.default
+targetEntityType: taxonomy_term
+bundle: arca_doc_tipo
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_arca_afip_id:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  langcode: true
+  search_api_excerpt: true
