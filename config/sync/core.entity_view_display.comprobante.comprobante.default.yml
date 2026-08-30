@@ -9,6 +9,7 @@ dependencies:
     - field.field.comprobante.comprobante.field_arca_cbte_fch
     - field.field.comprobante.comprobante.field_arca_cbte_nro
     - field.field.comprobante.comprobante.field_arca_cbte_tipo
+    - field.field.comprobante.comprobante.field_arca_cbtes_asoc
     - field.field.comprobante.comprobante.field_arca_concepto
     - field.field.comprobante.comprobante.field_arca_condicion_venta
     - field.field.comprobante.comprobante.field_arca_detalle
@@ -82,6 +83,14 @@ content:
       link: false
     third_party_settings: {  }
     weight: 22
+    region: content
+  field_arca_cbtes_asoc:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 21
     region: content
   field_arca_concepto:
     type: entity_reference_label

@@ -5,33 +5,59 @@ dependencies:
   config:
     - arca_ws_comprobante.type.comprobante
     - core.entity_form_mode.comprobante.monthly_copy
+    - field.field.comprobante.comprobante.field_arca_cae
+    - field.field.comprobante.comprobante.field_arca_cae_vto
     - field.field.comprobante.comprobante.field_arca_cbte_fch
+    - field.field.comprobante.comprobante.field_arca_cbte_nro
+    - field.field.comprobante.comprobante.field_arca_cbte_tipo
+    - field.field.comprobante.comprobante.field_arca_cbtes_asoc
+    - field.field.comprobante.comprobante.field_arca_concepto
+    - field.field.comprobante.comprobante.field_arca_condicion_venta
     - field.field.comprobante.comprobante.field_arca_detalle
+    - field.field.comprobante.comprobante.field_arca_doc_nro
+    - field.field.comprobante.comprobante.field_arca_doc_tipo
+    - field.field.comprobante.comprobante.field_arca_emitter
     - field.field.comprobante.comprobante.field_arca_fch_serv_desde
     - field.field.comprobante.comprobante.field_arca_fch_serv_hasta
     - field.field.comprobante.comprobante.field_arca_fch_vto_pago
+    - field.field.comprobante.comprobante.field_arca_imp_iva
+    - field.field.comprobante.comprobante.field_arca_imp_neto
+    - field.field.comprobante.comprobante.field_arca_imp_op_ex
+    - field.field.comprobante.comprobante.field_arca_imp_tot_conc
     - field.field.comprobante.comprobante.field_arca_imp_total
+    - field.field.comprobante.comprobante.field_arca_imp_trib
+    - field.field.comprobante.comprobante.field_arca_iva_base_imp
+    - field.field.comprobante.comprobante.field_arca_iva_cond_receptor
+    - field.field.comprobante.comprobante.field_arca_iva_id
+    - field.field.comprobante.comprobante.field_arca_iva_importe
+    - field.field.comprobante.comprobante.field_arca_mon_cotiz
+    - field.field.comprobante.comprobante.field_arca_mon_id
+    - field.field.comprobante.comprobante.field_arca_observaciones
+    - field.field.comprobante.comprobante.field_arca_pto_vta
+    - field.field.comprobante.comprobante.field_arca_receptor_domicilio
+    - field.field.comprobante.comprobante.field_arca_receptor_razon
+    - field.field.comprobante.comprobante.field_arca_resultado
+    - field.field.comprobante.comprobante.field_arca_servicio_rubro
   module:
     - datetime
-    - text
 id: comprobante.comprobante.monthly_copy
 targetEntityType: comprobante
 bundle: comprobante
 mode: monthly_copy
 content:
-  label:
-    type: string_textfield
-    weight: -20
-    region: content
-    settings:
-      size: 60
-      placeholder: ''
-    third_party_settings: {  }
   field_arca_cbte_fch:
     type: datetime_default
     weight: 0
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_arca_detalle:
+    type: string_textarea
+    weight: 5
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
     third_party_settings: {  }
   field_arca_fch_serv_desde:
     type: datetime_default
@@ -58,12 +84,12 @@ content:
     settings:
       placeholder: ''
     third_party_settings: {  }
-  field_arca_detalle:
-    type: string_textarea
-    weight: 5
+  label:
+    type: string_textfield
+    weight: -20
     region: content
     settings:
-      rows: 5
+      size: 60
       placeholder: ''
     third_party_settings: {  }
 hidden:
@@ -74,6 +100,7 @@ hidden:
   field_arca_cae_vto: true
   field_arca_cbte_nro: true
   field_arca_cbte_tipo: true
+  field_arca_cbtes_asoc: true
   field_arca_concepto: true
   field_arca_condicion_venta: true
   field_arca_doc_nro: true

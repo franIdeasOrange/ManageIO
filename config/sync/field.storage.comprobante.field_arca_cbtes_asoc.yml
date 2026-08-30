@@ -1,0 +1,19 @@
+uuid: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+langcode: en
+status: true
+dependencies:
+  module:
+    - arca_ws_comprobante
+id: comprobante.field_arca_cbtes_asoc
+field_name: field_arca_cbtes_asoc
+entity_type: comprobante
+type: entity_reference
+settings:
+  target_type: comprobante
+module: core
+locked: false
+cardinality: -1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

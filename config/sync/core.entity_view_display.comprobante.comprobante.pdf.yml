@@ -10,6 +10,7 @@ dependencies:
     - field.field.comprobante.comprobante.field_arca_cbte_fch
     - field.field.comprobante.comprobante.field_arca_cbte_nro
     - field.field.comprobante.comprobante.field_arca_cbte_tipo
+    - field.field.comprobante.comprobante.field_arca_cbtes_asoc
     - field.field.comprobante.comprobante.field_arca_concepto
     - field.field.comprobante.comprobante.field_arca_condicion_venta
     - field.field.comprobante.comprobante.field_arca_detalle
@@ -315,6 +316,7 @@ hidden:
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
+  field_arca_cbtes_asoc: true
   field_arca_condicion_venta: true
   field_arca_receptor_domicilio: true
   field_arca_receptor_razon: true

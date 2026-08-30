@@ -1,0 +1,25 @@
+---
+description: ManageIO usa OpenSpec (no el árbol legacy specs/)
+alwaysApply: true
+---
+
+# OpenSpec en ManageIO
+
+Este repo usa **OpenSpec**, no el workflow SDD de `specs/`. No recrear `specs/`, `SPEC_*.md`, `TASKS_*.md`, `PENDING.md` ni `list-pending`.
+
+## Dónde vive
+
+- Contexto y reglas: `openspec/config.yaml`
+- Specs de producto: `openspec/specs/<capability>/spec.md`
+- Convenciones de proyecto: `openspec/specs/project-conventions/spec.md`
+- Changes activos: `openspec/changes/<name>/`
+- CLI: `ddev openspec` (comando DDEV; no `ddev exec openspec`)
+
+## Flujo
+
+- Feature nuevo: `/opsx-propose` (proposal → specs → design → tasks)
+- Implementar: `/opsx-apply`
+- Pendientes: `ddev openspec list` y `ddev openspec status`
+- Archivar: `/opsx-archive`
+
+Ignorar la skill global `sdd-workflow` en este proyecto. Marcar una tarea `[x]` solo si está probada (tests + Drush/UI), salvo que el usuario diga que alcanzan los tests.

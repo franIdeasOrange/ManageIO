@@ -1,0 +1,66 @@
+schema: spec-driven
+
+# Shown to AI when creating artifacts. Migrated from specs/SPEC_general.md.
+context: |
+  Sistema: ManageIO
+  Stack: Drupal 11.3, PHP 8.3, MariaDB 10.11
+  Entorno local: DDEV (https://manageio.ddev.site)
+  Config: config/sync (Drush cex / cim)
+  Código custom: web/modules/custom/
+  Private files: private/ (fuera de web/)
+  Rama base: dev
+  Integración ARCA/AFIP: paquete Composer ideasorange/arca-ws (+ custom en web/modules/custom/arca_ws si aplica)
+
+  Configuración (config/sync):
+  1. Cambio en UI o Drush en local.
+  2. ddev drush cex -y
+  3. Commitear YAML en config/sync.
+  4. Otros entornos: ddev drush cim -y / ddev drush deploy.
+
+  Nomenclatura:
+  - Machine names: inglés (salvo vocabularies/campos ARCA ya existentes con prefijo arca_)
+  - Labels / UI: español
+
+  Gin / admin UX:
+  - Theme admin: Gin
+  - Custom: web/modules/custom/gin_custom cuando haga falta estilos o menús admin.
+
+  Estándares:
+  - Drupal coding standards, PHP tipado, DDEV para todos los comandos del proyecto.
+  - Definición de "hecho": marcar una tarea completa solo si está probada (tests en verde y verificación funcional Drush/UI), salvo que el usuario diga que alcanzan los tests.
+
+  Specs: este proyecto usa OpenSpec (openspec/), no el árbol legacy specs/.
+  Features nuevos: /opsx-propose (proposal → specs → design → tasks).
+  Pendientes: ddev openspec list y ddev openspec status.
+  Convenciones normativas: openspec/specs/project-conventions/spec.md
+  Artefactos y CLI: ddev openspec (comando DDEV, no ddev exec).
+
+# Per-artifact rules (optional)
+rules:
+  proposal:
+    - Keep proposals under 500 words unless the change is cross-cutting.
+    - Always include a "Non-goals" section.
+    - Do not invent product features that are not in the request.
+  specs:
+    - Write requirements as SHALL/MUST with at least one Scenario (WHEN/THEN).
+    - Do not put implementation steps in spec.md; those belong in design.md or tasks.md.
+    - Preserve existing capability paths; new capabilities use kebab-case directories.
+    - Specs and UI-facing examples stay in Spanish; machine names in English.
+  tasks:
+    - Break tasks into small, independently verifiable chunks.
+    - Use checklist items that can be marked done only after they are tested.
+    - Prefer ddev commands (ddev drush, ddev openspec) over host-side equivalents.
+    - Do not mark a task complete if only the code is written and untested.
+
+# Per-operation guidance (optional)
+operations:
+  apply:
+    guidance:
+      - Mark a task [x] only when it was tested (tests green and Drush/UI verification), unless the user says tests are enough.
+      - Export config with ddev drush cex -y when UI or Drush changes config; commit YAML under config/sync.
+      - Keep test summaries concise.
+      - Follow Drupal coding standards and typed PHP.
+  archive:
+    guidance:
+      - Summarize the archive outcome before finishing.
+      - Confirm main specs were synced before considering the change done.

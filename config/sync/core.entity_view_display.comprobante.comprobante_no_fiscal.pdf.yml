@@ -88,6 +88,9 @@ hidden:
   field_arca_doc_nro: true
   field_arca_doc_tipo: true
   field_arca_emitter: true
+  field_arca_fch_serv_desde: true
+  field_arca_fch_serv_hasta: true
+  field_arca_fch_vto_pago: true
   field_arca_imp_neto: true
   field_arca_mon_cotiz: true
   field_arca_mon_id: true

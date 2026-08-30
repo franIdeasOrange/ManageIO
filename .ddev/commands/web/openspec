@@ -1,0 +1,6 @@
+#!/bin/bash
+## Description: Ejecuta comandos de OpenSpec dentro del contenedor de DDEV
+## Usage: openspec [comando]
+## Example: ddev openspec update
+
+openspec "$@"

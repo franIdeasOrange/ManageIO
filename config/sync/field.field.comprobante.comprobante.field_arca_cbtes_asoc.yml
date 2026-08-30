@@ -1,0 +1,27 @@
+uuid: b2c3d4e5-f6a7-8901-bcde-f12345678901
+langcode: en
+status: true
+dependencies:
+  config:
+    - arca_ws_comprobante.type.comprobante
+    - field.storage.comprobante.field_arca_cbtes_asoc
+id: comprobante.comprobante.field_arca_cbtes_asoc
+field_name: field_arca_cbtes_asoc
+entity_type: comprobante
+bundle: comprobante
+label: 'Comprobante(s) asociado(s)'
+description: 'Comprobante fiscal autorizado que referencia una nota de crédito o débito (WSFE CbtesAsoc).'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:comprobante'
+  handler_settings:
+    target_bundles:
+      comprobante: comprobante
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

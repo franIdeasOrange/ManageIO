@@ -160,6 +160,9 @@ hidden:
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
+  field_arca_fch_serv_desde: true
+  field_arca_fch_serv_hasta: true
+  field_arca_fch_vto_pago: true
   langcode: true
   status: true
   uid: true
