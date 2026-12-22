@@ -24,6 +24,7 @@ permissions:
   - 'access shortcuts'
   - 'access toolbar'
   - 'access user profiles'
+  - 'bulk import comprobantes'
   - 'create comprobante comprobante'
   - 'create comprobante_no_fiscal comprobante'
   - 'delete any comprobante comprobante'
@@ -35,4 +36,3 @@ permissions:
   - 'view own unpublished comprobante comprobante'
   - 'view own unpublished comprobante_no_fiscal comprobante'
   - 'view the administration theme'
-  - 'bulk import comprobantes'
