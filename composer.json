@@ -14,8 +14,11 @@
             "url": "https://packages.drupal.org/8"
         },
         {
-            "type": "vcs",
-            "url": "https://github.com/franIdeasOrange/arca-ws-module.git"
+            "type": "path",
+            "url": "web/modules/contrib/arca_ws",
+            "options": {
+                "symlink": false
+            }
         }
     ],
     "require": {
@@ -37,7 +40,8 @@
         "drupal/views_bulk_operations": "^4.4",
         "drush/drush": "^13.7",
         "endroid/qr-code": "^6",
-        "ideasorange/arca-ws": "^1.4"
+        "ideasorange/arca-ws": "1.10.0",
+        "phpoffice/phpspreadsheet": "^4.0"
     },
     "conflict": {
         "drupal/drupal": "*"

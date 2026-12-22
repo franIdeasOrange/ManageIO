@@ -35,3 +35,4 @@ permissions:
   - 'view own unpublished comprobante comprobante'
   - 'view own unpublished comprobante_no_fiscal comprobante'
   - 'view the administration theme'
+  - 'bulk import comprobantes'

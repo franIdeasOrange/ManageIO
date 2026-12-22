@@ -11,6 +11,12 @@
   max-width: 1200px;
 }
 
+/* Comprobante: hoja A4 a ancho completo del content region */
+.path-admin-content-comprobante .layout-region-node-main,
+.path-admin-content-comprobante .region-content {
+  max-width: none;
+}
+
 .gin--horizontal-toolbar .views-exposed-form {
   background: #fff;
   border: 1px solid var(--gin-color-border);
